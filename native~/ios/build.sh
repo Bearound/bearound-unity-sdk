@@ -35,6 +35,13 @@ xcodebuild -create-xcframework \
   -framework "$OUT/ios-simulator.xcarchive/Products/Library/Frameworks/BearoundUnityBridge.framework" \
   -output "$DEST"
 
+# ABI descriptors record absolute source paths: make them relative to the repository.
+ROOT="${HERE:h:h}"
+ESCAPED_ROOT="${ROOT//\//\\/}\\/"
+for descriptor in "$DEST"/*/BearoundUnityBridge.framework/Modules/BearoundUnityBridge.swiftmodule/*.abi.json; do
+  ESCAPED_ROOT="$ESCAPED_ROOT" perl -pi -e 's/\Q$ENV{ESCAPED_ROOT}\E//g' "$descriptor"
+done
+
 for binary in "$DEST"/*/BearoundUnityBridge.framework/BearoundUnityBridge; do
   shasum -a 256 "$binary"
 done
