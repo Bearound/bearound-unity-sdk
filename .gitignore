@@ -9,3 +9,5 @@ TestProject~/obj/
 TestProject~/Assets/Resources/bearound-proof-token.txt
 TestProject~/Assets/Resources/bearound-proof-token.txt.meta
 .DS_Store
+TestProject~/.utmp/
+TestProject~/Assets/Resources.meta

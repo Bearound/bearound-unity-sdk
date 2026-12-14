@@ -34,7 +34,10 @@ case "$NAME" in
   ios-sim)
     PROJECT="$DIR/Builds/ios-sim/Unity-iPhone.xcodeproj"
     DERIVED="$DIR/Builds/ios-sim/DerivedData"
-    xcodebuild -project "$PROJECT" -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
+    # The External Dependency Manager adds a CocoaPods workspace around the generated project; build it when present.
+    WORKSPACE="$DIR/Builds/ios-sim/Unity-iPhone.xcworkspace"
+    if [ -d "$WORKSPACE" ]; then CONTAINER=(-workspace "$WORKSPACE"); else CONTAINER=(-project "$PROJECT"); fi
+    xcodebuild "${CONTAINER[@]}" -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
       -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO build
     RC=$?
     if [ $RC -ne 0 ]; then
