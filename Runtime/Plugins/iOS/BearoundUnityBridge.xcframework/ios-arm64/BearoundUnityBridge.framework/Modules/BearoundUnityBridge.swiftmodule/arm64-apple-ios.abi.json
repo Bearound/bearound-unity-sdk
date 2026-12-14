@@ -1,0 +1,809 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "BearoundUnityBridge",
+    "printedName": "BearoundUnityBridge",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "BearoundUnityBridge"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BearoundUnityBridge"
+      },
+      {
+        "kind": "Import",
+        "name": "BearoundSDK",
+        "printedName": "BearoundSDK",
+        "declKind": "Import",
+        "moduleName": "BearoundUnityBridge"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BearoundUnityBridge",
+        "printedName": "BearoundUnityBridge",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BearoundUnityBridge",
+                "printedName": "BearoundUnityBridge.BearoundUnityBridge",
+                "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(cpy)shared",
+            "mangledName": "$s19BearoundUnityBridgeAAC6sharedABvpZ",
+            "moduleName": "BearoundUnityBridge",
+            "static": true,
+            "objc_name": "shared",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "BearoundUnityBridge",
+                    "printedName": "BearoundUnityBridge.BearoundUnityBridge",
+                    "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(cm)shared",
+                "mangledName": "$s19BearoundUnityBridgeAAC6sharedABvgZ",
+                "moduleName": "BearoundUnityBridge",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "setSink",
+            "printedName": "setSink(sessionId:handler:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.String, Swift.String, Swift.String, Swift.String, Swift.String) -> ())?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String, Swift.String, Swift.String, Swift.String, Swift.String) -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.String, Swift.String, Swift.String, Swift.String, Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(im)setSinkWithSessionId:handler:",
+            "mangledName": "$s19BearoundUnityBridgeAAC7setSink9sessionId7handlerySSSg_ySS_S4StcSgtF",
+            "moduleName": "BearoundUnityBridge",
+            "objc_name": "setSinkWithSessionId:handler:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "invoke",
+            "printedName": "invoke(sessionId:requestId:action:argsJson:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(im)invokeWithSessionId:requestId:action:argsJson:",
+            "mangledName": "$s19BearoundUnityBridgeAAC6invoke9sessionId07requestF06action8argsJsonySS_S3StF",
+            "moduleName": "BearoundUnityBridge",
+            "objc_name": "invokeWithSessionId:requestId:action:argsJson:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "bootstrap",
+            "printedName": "bootstrap(launchOptions:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[Swift.AnyHashable : Any]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.AnyHashable : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AnyHashable",
+                        "printedName": "Swift.AnyHashable",
+                        "usr": "s:s11AnyHashableV"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(cm)bootstrapWithLaunchOptions:",
+            "mangledName": "$s19BearoundUnityBridgeAAC9bootstrap13launchOptionsySDys11AnyHashableVypGSg_tFZ",
+            "moduleName": "BearoundUnityBridge",
+            "static": true,
+            "objc_name": "bootstrapWithLaunchOptions:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleBackgroundSession",
+            "printedName": "handleBackgroundSession(_:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(cm)handleBackgroundSession:completion:",
+            "mangledName": "$s19BearoundUnityBridgeAAC23handleBackgroundSession_10completionSbSS_yyctFZ",
+            "moduleName": "BearoundUnityBridge",
+            "static": true,
+            "objc_name": "handleBackgroundSession:completion:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "logLaunchStep",
+            "printedName": "logLaunchStep(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge(cm)logLaunchStep:",
+            "mangledName": "$s19BearoundUnityBridgeAAC13logLaunchStepyySSFZ",
+            "moduleName": "BearoundUnityBridge",
+            "static": true,
+            "objc_name": "logLaunchStep:",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didUpdateBeacons",
+            "printedName": "didUpdateBeacons(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[BearoundSDK.Beacon]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Beacon",
+                    "printedName": "BearoundSDK.Beacon",
+                    "usr": "s:11BearoundSDK6BeaconV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC16didUpdateBeaconsyySay0A3SDK6BeaconVGF",
+            "mangledName": "$s19BearoundUnityBridgeAAC16didUpdateBeaconsyySay0A3SDK6BeaconVGF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didFailWithError",
+            "printedName": "didFailWithError(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Error",
+                "printedName": "any Swift.Error",
+                "usr": "s:s5ErrorP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC16didFailWithErroryys0G0_pF",
+            "mangledName": "$s19BearoundUnityBridgeAAC16didFailWithErroryys0G0_pF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didChangeScanning",
+            "printedName": "didChangeScanning(isScanning:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC17didChangeScanning02isF0ySb_tF",
+            "mangledName": "$s19BearoundUnityBridgeAAC17didChangeScanning02isF0ySb_tF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "willStartSync",
+            "printedName": "willStartSync(beaconCount:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC13willStartSync11beaconCountySi_tF",
+            "mangledName": "$s19BearoundUnityBridgeAAC13willStartSync11beaconCountySi_tF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didCompleteSync",
+            "printedName": "didCompleteSync(beaconCount:success:error:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any Swift.Error)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Error",
+                    "printedName": "any Swift.Error",
+                    "usr": "s:s5ErrorP"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC15didCompleteSync11beaconCount7success5errorySi_Sbs5Error_pSgtF",
+            "mangledName": "$s19BearoundUnityBridgeAAC15didCompleteSync11beaconCount7success5errorySi_Sbs5Error_pSgtF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didDetectBeaconInBackground",
+            "printedName": "didDetectBeaconInBackground(beacons:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[BearoundSDK.Beacon]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Beacon",
+                    "printedName": "BearoundSDK.Beacon",
+                    "usr": "s:11BearoundSDK6BeaconV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC27didDetectBeaconInBackground7beaconsySay0A3SDK0F0VG_tF",
+            "mangledName": "$s19BearoundUnityBridgeAAC27didDetectBeaconInBackground7beaconsySay0A3SDK0F0VG_tF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didEnterBeaconRegion",
+            "printedName": "didEnterBeaconRegion()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC20didEnterBeaconRegionyyF",
+            "mangledName": "$s19BearoundUnityBridgeAAC20didEnterBeaconRegionyyF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didExitBeaconRegion",
+            "printedName": "didExitBeaconRegion()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC19didExitBeaconRegionyyF",
+            "mangledName": "$s19BearoundUnityBridgeAAC19didExitBeaconRegionyyF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didChangeActiveScanState",
+            "printedName": "didChangeActiveScanState(isActive:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC24didChangeActiveScanState02isF0ySb_tF",
+            "mangledName": "$s19BearoundUnityBridgeAAC24didChangeActiveScanState02isF0ySb_tF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@BearoundUnityBridge@objc(cs)BearoundUnityBridge",
+        "mangledName": "$s19BearoundUnityBridgeAAC",
+        "moduleName": "BearoundUnityBridge",
+        "objc_name": "BearoundUnityBridge",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "BeAroundSDKDelegate",
+            "printedName": "BeAroundSDKDelegate",
+            "usr": "s:11BearoundSDK19BeAroundSDKDelegateP",
+            "mangledName": "$s11BearoundSDK19BeAroundSDKDelegateP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "StringLiteral",
+      "offset": 580,
+      "length": 7,
+      "value": "\"unity\""
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 619,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "StringLiteral",
+      "offset": 650,
+      "length": 7,
+      "value": "\"0.1.0\""
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 699,
+      "length": 2,
+      "value": "50"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "StringLiteral",
+      "offset": 744,
+      "length": 35,
+      "value": "\"io.bearound.unity.configSignature\""
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "StringLiteral",
+      "offset": 906,
+      "length": 26,
+      "value": "\"io.bearound.unity.invoke\""
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "StringLiteral",
+      "offset": 985,
+      "length": 28,
+      "value": "\"io.bearound.unity.delivery\""
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "Array",
+      "offset": 1281,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "BooleanLiteral",
+      "offset": 9275,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11903,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 11909,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 12056,
+      "length": 9,
+      "value": "1000000"
+    }
+  ]
+}

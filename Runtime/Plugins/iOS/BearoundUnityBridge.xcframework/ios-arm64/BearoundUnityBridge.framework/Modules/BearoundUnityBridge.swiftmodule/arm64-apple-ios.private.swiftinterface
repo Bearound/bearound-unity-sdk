@@ -1,0 +1,30 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name BearoundUnityBridge
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import BearoundSDK
+import Foundation
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(BearoundUnityBridge) final public class BearoundUnityBridge : ObjectiveC::NSObject, BearoundSDK::BeAroundSDKDelegate {
+  @objc(shared) public static let shared: BearoundUnityBridge::BearoundUnityBridge
+  public typealias Sink = (Swift::String, Swift::String, Swift::String, Swift::String, Swift::String) -> Swift::Void
+  @objc(setSinkWithSessionId:handler:) final public func setSink(sessionId: Swift::String?, handler: BearoundUnityBridge::BearoundUnityBridge.BearoundUnityBridge::Sink?)
+  @objc(invokeWithSessionId:requestId:action:argsJson:) final public func invoke(sessionId: Swift::String, requestId: Swift::String, action: Swift::String, argsJson: Swift::String)
+  @objc(bootstrapWithLaunchOptions:) public static func bootstrap(launchOptions: [Swift::AnyHashable : Any]?)
+  @objc(handleBackgroundSession:completion:) public static func handleBackgroundSession(_ identifier: Swift::String, completion: @escaping () -> Swift::Void) -> Swift::Bool
+  @objc(logLaunchStep:) public static func logLaunchStep(_ step: Swift::String)
+  final public func didUpdateBeacons(_ beacons: [BearoundSDK::Beacon])
+  final public func didFailWithError(_ error: any Swift::Error)
+  final public func didChangeScanning(isScanning: Swift::Bool)
+  final public func willStartSync(beaconCount: Swift::Int)
+  final public func didCompleteSync(beaconCount: Swift::Int, success: Swift::Bool, error: (any Swift::Error)?)
+  final public func didDetectBeaconInBackground(beacons: [BearoundSDK::Beacon])
+  final public func didEnterBeaconRegion()
+  final public func didExitBeaconRegion()
+  final public func didChangeActiveScanState(isActive: Swift::Bool)
+  @objc deinit
+}

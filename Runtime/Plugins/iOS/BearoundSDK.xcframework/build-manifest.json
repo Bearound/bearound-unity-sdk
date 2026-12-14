@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "configuration": "Release",
+  "benchEnabled": false,
+  "baseline": false,
+  "swiftFlags": [],
+  "xcodeVersion": "Xcode 26.6\nBuild version 17F113",
+  "sources": [
+    {
+      "path": "BearoundSDK.xcodeproj/project.pbxproj",
+      "sha256": "7dbf3d809274a6c5528ab6e418a008fbc57f8672580022ea799c841d917fb7df"
+    },
+    {
+      "path": "BearoundSDK/AdvertisingIdCollector.swift",
+      "sha256": "fff9397509bfa36366dee8f8c630d0303e7e22e7981695c4c2a9758a4dbf55c2"
+    },
+    {
+      "path": "BearoundSDK/ApIdentifier.swift",
+      "sha256": "1d18ff60bc3d1907b4d2c4ba7211fb03ad4cfb1515ced2706303cca847abda96"
+    },
+    {
+      "path": "BearoundSDK/BeaconManager.swift",
+      "sha256": "c06b6eb5f48521b0825fcb92911d3930e804d4817eea6b401eccacaf3f8f81e3"
+    },
+    {
+      "path": "BearoundSDK/BearoundSDK.docc/BearoundSDK.md",
+      "sha256": "1539c23063cf2bc09369de40bf460fe56ba5524e89d72bd403f18f8edcbb4a35"
+    },
+    {
+      "path": "BearoundSDK/BearoundSDK.swift",
+      "sha256": "4bb516658ede1dcaeaaaa902549d674eda154d8974102c11ed5c9a931c030299"
+    },
+    {
+      "path": "BearoundSDK/BluetoothManager.swift",
+      "sha256": "c8e5767201b325925d28340219440f86542a9749ff062ec62b88e42c06c5d7d2"
+    },
+    {
+      "path": "BearoundSDK/Constants.swift",
+      "sha256": "0eaa7401df8d810cebc2462a0b6a236ca804b650bbf73c50706a5e5e1369e421"
+    },
+    {
+      "path": "BearoundSDK/DeviceInfoCollector.swift",
+      "sha256": "07d8f2a783761785bafd268ab3df70c49e89c8127decb3dbb73b7b80a43eaf68"
+    },
+    {
+      "path": "BearoundSDK/EncounterMeshManager.swift",
+      "sha256": "4b6a4b86e5fca431675ca91fccd2f423d82b10f77fbb9873c2cd5e134947b110"
+    },
+    {
+      "path": "BearoundSDK/Models/BeAroundDiagnostics.swift",
+      "sha256": "9fd7728a461181081f94ef4e71ab0b9f2c2db7d32abee80aac8ecc9c136c4e70"
+    },
+    {
+      "path": "BearoundSDK/Models/Beacon.swift",
+      "sha256": "9298a5a2a1733551a5f185e7b88f3f5595ccee510042f9a2836508ac5caa0724"
+    },
+    {
+      "path": "BearoundSDK/Models/BeaconMetadata.swift",
+      "sha256": "a4ea281ac43c965da01c25dec115d3edb9ca9b95223f7743d5f238641edbd9de"
+    },
+    {
+      "path": "BearoundSDK/Models/BearoundErrorCode.swift",
+      "sha256": "ac1cb2cde9aea4d08c2ac9421872ae159376d5d6e47b90acb3f2659919270ea1"
+    },
+    {
+      "path": "BearoundSDK/Models/DataCollectionPolicy.swift",
+      "sha256": "a31f4d1b32484c3b131057fa429d3e7bfecb06de415f07b63b5ab4d67cda3c9a"
+    },
+    {
+      "path": "BearoundSDK/Models/DetectionReadiness.swift",
+      "sha256": "5d0e854ce6bd2ba07ab0e267cd4017344b439008edb90faa839e18d6cb3ccbbe"
+    },
+    {
+      "path": "BearoundSDK/Models/DeviceLocation.swift",
+      "sha256": "687464c9562f1dc304eadb2777a06f0f46c852e096b9f93533e7231ef4d3a98d"
+    },
+    {
+      "path": "BearoundSDK/Models/EncounterObservation.swift",
+      "sha256": "6c456af1fa0ef72fedacb0cec1b812d54e99a6ab7127028ae15e42e35b54ed61"
+    },
+    {
+      "path": "BearoundSDK/Models/SDKConfiguration.swift",
+      "sha256": "bfc3f6d99d2a238de4c93ee935a533631863c6a9b32bd00406cbb5bcba66670d"
+    },
+    {
+      "path": "BearoundSDK/Models/SDKInfo.swift",
+      "sha256": "b029ed20923bff01da7a4028066d8543dba7f182d2af555b712519bd6e87fb77"
+    },
+    {
+      "path": "BearoundSDK/Models/ScanIntervalConfiguration.swift",
+      "sha256": "bd836140d924765c0719360e619500fc7b65d12053b6439a2e9c8ab5f370b8a8"
+    },
+    {
+      "path": "BearoundSDK/Models/UserDevice.swift",
+      "sha256": "90d52d5005aa141c00929593e77733771adc705598448a9a4ce2165dddb8de0f"
+    },
+    {
+      "path": "BearoundSDK/Models/UserProperties.swift",
+      "sha256": "3c08f9cfb6e040999be8508f7ca2131b16432a39a88d0830f092da38f85681c0"
+    },
+    {
+      "path": "BearoundSDK/Models/WifiObservation.swift",
+      "sha256": "3a2d803f09c1500851ca7896c80fd0bb553356c8f1ceafa89aefd6e93869f45d"
+    },
+    {
+      "path": "BearoundSDK/Network/APIClient.swift",
+      "sha256": "d89f6dedc0136f7eb0f09b7e1313cd83f8a43d4c8c47727f64511e4b085402dc"
+    },
+    {
+      "path": "BearoundSDK/Network/RequestBodyEncoding.swift",
+      "sha256": "29c557ff04de5ad71c191b12da1cfee700f2b57379f038b8accccca3032ad8f8"
+    },
+    {
+      "path": "BearoundSDK/Notifications/AppStateMonitor.swift",
+      "sha256": "854bbc7df0c672194df0f41d693bc72cd363dd6a7001475ac3160636d084373b"
+    },
+    {
+      "path": "BearoundSDK/PrivacyInfo.xcprivacy",
+      "sha256": "426a49f82acfce311151fb63e9bf209d950c8feb1213d809b6c7c108f62d4c10"
+    },
+    {
+      "path": "BearoundSDK/Protocols/BeAroundSDKDelegate.swift",
+      "sha256": "c3c68df557a78c8ca2962b14c96fb03f81f28f385fe0d5cd47fa398bb3d275ad"
+    },
+    {
+      "path": "BearoundSDK/PushEventQueue.swift",
+      "sha256": "cb48a4a1a1018b48bf250fc2a4cf5760f0a135beff76dd11c9eaed6a6b5144c1"
+    },
+    {
+      "path": "BearoundSDK/RichPush/BearoundRichPush.swift",
+      "sha256": "684402d6be65b4d9946de4eba116efcac0ff30aa8678c85339856e54396832e5"
+    },
+    {
+      "path": "BearoundSDK/Sampling/AdaptiveSamplingPolicy.swift",
+      "sha256": "1ce2f263f2ab104ca0037330d94eec06b19af2a81e3fff964badc3a4c2f1503e"
+    },
+    {
+      "path": "BearoundSDK/Sampling/AdaptiveSamplingRuntime.swift",
+      "sha256": "00787b9afff250421b46ac9eb7d1061503a7d841b247219202c272f69b8c9744"
+    },
+    {
+      "path": "BearoundSDK/Sampling/InertialMotionClassifier.swift",
+      "sha256": "679d2e582b3aedfdbc2d76805f0d1e3fb6113b4da370f94001e35a06e47c9127"
+    },
+    {
+      "path": "BearoundSDK/Sampling/InertialMotionMonitor.swift",
+      "sha256": "20820523e807b1721341c3038356f836ece8d18825432556a5d59311d0d262cc"
+    },
+    {
+      "path": "BearoundSDK/Sampling/MotionMonitor.swift",
+      "sha256": "fe72f128bcb228efd72c0712424bfee997b54f2774796eb120feca461b1dee66"
+    },
+    {
+      "path": "BearoundSDK/Sampling/MotionState.swift",
+      "sha256": "b6b669efed554a0991f03999022cb358a4cba6bd90c3b9bd75ee223a14e85f49"
+    },
+    {
+      "path": "BearoundSDK/Sampling/ObservationSummary.swift",
+      "sha256": "4793de73f6d64f8ada673a45ab2f5bf019f88eddd1f43fa6ca1b84dcb47ac564"
+    },
+    {
+      "path": "BearoundSDK/Sampling/StoredObservationEnvelope.swift",
+      "sha256": "18595145528388c0e0fed912edfc06c328e18ecb9832d8c8219c7bdb8050abbe"
+    },
+    {
+      "path": "BearoundSDK/Telemetry/ErrorReporter.swift",
+      "sha256": "866c968c62a82f1a6dd88fed7cf0d13ffad154a064cdd44a61b0817d781f5ef3"
+    },
+    {
+      "path": "BearoundSDK/Testing/AdaptiveSamplingBench.swift",
+      "sha256": "6e309f6bb0fa678d0c06824301e15a74d3ffd1701066ec83d3ad043a6090aa22"
+    },
+    {
+      "path": "BearoundSDK/Utilities/APNSEnvironment.swift",
+      "sha256": "caaead8fee578881e19e40219e13f4431f613e11cc4aeaae6c625f21bbdca87c"
+    },
+    {
+      "path": "BearoundSDK/Utilities/BackgroundTaskManager.swift",
+      "sha256": "2380c5b3972a6bfe6f915b59c21fcf4fca2636a630de00a99049b82973200a11"
+    },
+    {
+      "path": "BearoundSDK/Utilities/DeviceIdentifier.swift",
+      "sha256": "e31d141ea529313d92aa7d6d85e9fc02371e9cc79aa19635ee50067504000560"
+    },
+    {
+      "path": "BearoundSDK/Utilities/DiagnosticsStore.swift",
+      "sha256": "2b263835c44ccba90dd0c71bc6c0a78bc1c1552d3c3b8ec27f33df19b0e06e64"
+    },
+    {
+      "path": "BearoundSDK/Utilities/KeychainHelper.swift",
+      "sha256": "e638a2424e61d84d343ecf63523ff73796280ad8232244fa19307e657024b8b7"
+    },
+    {
+      "path": "BearoundSDK/Utilities/LegacyAppPresenceCleanup.swift",
+      "sha256": "2ea10634142a5a1e3c997cc0e0799141134727334115dac525d8ee90a4b35da1"
+    },
+    {
+      "path": "BearoundSDK/Utilities/NetworkSnapshotProvider.swift",
+      "sha256": "0c8cdb31efec3efd94bfb55413de7757582fbdbdc166dc0c44f3d821870acff8"
+    },
+    {
+      "path": "BearoundSDK/Utilities/OfflineBatchStorage.swift",
+      "sha256": "ba0e88a5a497658fd734e9d3a8e89dd5b16be9ba219b580f9eb4386cf92e2424"
+    },
+    {
+      "path": "BearoundSDK/Utilities/PushDelegateSwizzle.swift",
+      "sha256": "289f8153017dcfab71ea5f9c16896742326bc1cb438314b25e0966c1b37b863a"
+    },
+    {
+      "path": "BearoundSDK/Utilities/PushTokenAutoCapture.swift",
+      "sha256": "fde6831f40bd158eb26ec2bfe2f80fbec6f6a94042f3f9328a285dddbc9ecb22"
+    },
+    {
+      "path": "BearoundSDK/Utilities/PushTokenStore.swift",
+      "sha256": "03c2793f12b51f8c729c81dab85b47aa1be579dc80f64f936e262f88e82c04e4"
+    },
+    {
+      "path": "BearoundSDK/Utilities/RegisterStore.swift",
+      "sha256": "a45fbe2a32c79493c3506a39ad8da303eee1e0a2cbc597947c3298592dde8aaf"
+    },
+    {
+      "path": "BearoundSDK/Utilities/SDKConfigStorage.swift",
+      "sha256": "6a4a4aac4962683e902acc6def6760c4098de6dc88c1e97fee261db200dbdc7d"
+    },
+    {
+      "path": "BearoundSDK/VisitDetection/PlacesConfig.swift",
+      "sha256": "8111f44be7990f99793c49810d11398e6451b88703d5fc35a0c4a38bd2810e34"
+    },
+    {
+      "path": "BearoundSDK/VisitDetection/RegionBudget.swift",
+      "sha256": "36aa7a19b943630cadcef3580463a85bd1ba75e95399f40b3434842a787b5b65"
+    },
+    {
+      "path": "BearoundSDK/VisitDetection/VisitMonitor.swift",
+      "sha256": "d3f384358900ea79e8cd609394fc8616d616d970d76facc8a01045ec70a3534e"
+    },
+    {
+      "path": "BearoundSDK/VisitDetection/WifiVisitMatcher.swift",
+      "sha256": "f27f9dbef5d0385bab734f71f89f36d831db0c1ec47233b15f00fecbdddf1f77"
+    },
+    {
+      "path": "BearoundSDK/WifiCollector.swift",
+      "sha256": "891b86079d83848e9961666c7398a78a66fd5c1df3493220dd7b65c38fd2bdc0"
+    }
+  ],
+  "sourceFingerprint": "94a1f42cba76094b0342ee3530f9bcc30119e3cb1b86e157941f81209e317d1e",
+  "sourceCommit": "d57a6bc2b1146b289a493b8c5b16e6d568c494b7",
+  "builtAt": "2026-10-19T02:48:10.307380+00:00",
+  "frameworks": [
+    {
+      "kind": "device",
+      "machOUUID": {
+        "arm64": "8D304903-65A3-3DA7-ACE5-8C6C971881B8"
+      },
+      "binarySHA256": "5e1f6886de9e5ea19f4e523a2006a81276758466df2eb551daab5955f8a2b60b"
+    },
+    {
+      "kind": "simulator",
+      "machOUUID": {
+        "x86_64": "B6638C45-9FA5-3650-899E-D1089C2E259C",
+        "arm64": "5AFB2377-6FFA-38CF-8D86-D5242E54CCFE"
+      },
+      "binarySHA256": "f7c4360fbe8ada82a17b13387a5e364df17aafff47b89ffee3537cdec49c6d48"
+    }
+  ],
+  "buildSettings": {
+    "BUILD_LIBRARY_FOR_DISTRIBUTION": "YES",
+    "CODE_SIGNING_ALLOWED": "NO"
+  }
+}

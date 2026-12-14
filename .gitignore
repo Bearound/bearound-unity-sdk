@@ -1,0 +1,11 @@
+TestProject~/Library/
+TestProject~/Temp/
+TestProject~/Logs/
+TestProject~/UserSettings/
+TestProject~/Builds/
+TestProject~/obj/
+*.csproj
+*.sln
+TestProject~/Assets/Resources/bearound-proof-token.txt
+TestProject~/Assets/Resources/bearound-proof-token.txt.meta
+.DS_Store

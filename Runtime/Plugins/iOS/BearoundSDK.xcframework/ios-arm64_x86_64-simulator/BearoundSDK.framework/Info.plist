@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BuildMachineOSBuild</key>
+	<string>25G83</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>BearoundSDK</string>
+	<key>CFBundleIdentifier</key>
+	<string>BearoundSDK</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>BearoundSDK</string>
+	<key>CFBundlePackageType</key>
+	<string>FMWK</string>
+	<key>CFBundleShortVersionString</key>
+	<string>3.18.0</string>
+	<key>CFBundleSupportedPlatforms</key>
+	<array>
+		<string>iPhoneSimulator</string>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>DTCompiler</key>
+	<string>com.apple.compilers.llvm.clang.1_0</string>
+	<key>DTPlatformBuild</key>
+	<string>23F81a</string>
+	<key>DTPlatformName</key>
+	<string>iphonesimulator</string>
+	<key>DTPlatformVersion</key>
+	<string>26.5</string>
+	<key>DTSDKBuild</key>
+	<string>23F81a</string>
+	<key>DTSDKName</key>
+	<string>iphonesimulator26.5</string>
+	<key>DTXcode</key>
+	<string>2660</string>
+	<key>DTXcodeBuild</key>
+	<string>17F113</string>
+	<key>MinimumOSVersion</key>
+	<string>13.0</string>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+	<key>BEAROUND_SOURCE_FINGERPRINT</key>
+	<string>94a1f42cba76094b0342ee3530f9bcc30119e3cb1b86e157941f81209e317d1e</string>
+	<key>BEAROUND_SOURCE_COMMIT</key>
+	<string>d57a6bc2b1146b289a493b8c5b16e6d568c494b7</string>
+	<key>BEAROUND_BUILD_CONFIGURATION</key>
+	<string>Release</string>
+	<key>BEAROUND_ADAPTIVE_BENCH</key>
+	<false/>
+	<key>BEAROUND_ADAPTIVE_BASELINE</key>
+	<false/>
+	<key>BEAROUND_SWIFT_FLAGS</key>
+	<array/>
+</dict>
+</plist>

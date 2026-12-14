@@ -1,0 +1,36 @@
+name: BearoundUnityBridge
+options:
+  bundleIdPrefix: io.bearound.unity
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+targets:
+  BearoundUnityBridge:
+    type: framework
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Sources
+    dependencies:
+      - framework: ../../Runtime/Plugins/iOS/BearoundSDK.xcframework
+        embed: false
+        link: true
+    settings:
+      base:
+        PRODUCT_NAME: BearoundUnityBridge
+        PRODUCT_BUNDLE_IDENTIFIER: io.bearound.unity.bridge
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+        SKIP_INSTALL: NO
+        DEFINES_MODULE: YES
+        SWIFT_INSTALL_OBJC_HEADER: YES
+        MACH_O_TYPE: mh_dylib
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"
+        DYLIB_INSTALL_NAME_BASE: "@rpath"

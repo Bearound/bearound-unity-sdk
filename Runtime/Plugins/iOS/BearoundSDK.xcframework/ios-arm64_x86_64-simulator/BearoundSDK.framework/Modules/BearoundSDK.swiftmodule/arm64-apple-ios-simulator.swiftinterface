@@ -1,0 +1,513 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
+// swift-module-flags: -target arm64-apple-ios13.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name BearoundSDK
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import AdSupport
+import AppTrackingTransparency
+import BackgroundTasks
+import SystemConfiguration.CaptiveNetwork
+import CoreBluetooth
+import CoreLocation
+import CoreMotion
+import CoreTelephony
+import CryptoKit
+import Foundation
+import ImageIO
+import Network
+import NetworkExtension
+import ObjectiveC
+import Security
+import Swift
+import SystemConfiguration
+import UIKit
+import UserNotifications
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+import os.log
+import os
+import ObjectiveC.runtime
+import zlib
+public enum BeaconDiscoverySource : Swift.String, Swift.Codable {
+  case serviceUUID
+  case name
+  case coreLocation
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum BeaconProximity : Swift.Int, Swift.Codable {
+  case unknown
+  case immediate
+  case near
+  case far
+  case bt
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public struct Beacon {
+  public let uuid: Foundation.UUID
+  public let major: Swift.Int
+  public let minor: Swift.Int
+  public let rssi: Swift.Int
+  public let proximity: BearoundSDK.BeaconProximity
+  public let accuracy: Swift.Double
+  public let timestamp: Foundation.Date
+  public let metadata: BearoundSDK.BeaconMetadata?
+  public let txPower: Swift.Int?
+  public let discoverySources: Swift.Set<BearoundSDK.BeaconDiscoverySource>
+  public var alreadySynced: Swift.Bool {
+    get
+  }
+  public var syncedAt: Foundation.Date? {
+    get
+  }
+  public init(uuid: Foundation.UUID, major: Swift.Int, minor: Swift.Int, rssi: Swift.Int, proximity: BearoundSDK.BeaconProximity, accuracy: Swift.Double, timestamp: Foundation.Date = Date(), metadata: BearoundSDK.BeaconMetadata? = nil, txPower: Swift.Int? = nil, discoverySources: Swift.Set<BearoundSDK.BeaconDiscoverySource> = [.coreLocation], alreadySynced: Swift.Bool = false, syncedAt: Foundation.Date? = nil)
+}
+public struct BeaconMetadata : Swift.Equatable {
+  public let firmwareVersion: Swift.String
+  public let batteryLevel: Swift.Int
+  public let movements: Swift.Int
+  public let temperature: Swift.Int
+  public let txPower: Swift.Int?
+  public let rssiFromBLE: Swift.Int?
+  public let isConnectable: Swift.Bool?
+  public init(firmwareVersion: Swift.String, batteryLevel: Swift.Int, movements: Swift.Int, temperature: Swift.Int, txPower: Swift.Int? = nil, rssiFromBLE: Swift.Int? = nil, isConnectable: Swift.Bool? = nil)
+  public static func == (a: BearoundSDK.BeaconMetadata, b: BearoundSDK.BeaconMetadata) -> Swift.Bool
+}
+public struct BeAroundDiagnostics {
+  public let deviceId: Swift.String
+  public let deviceIdType: Swift.String
+  public let pushTokenMasked: Swift.String?
+  public let pushTokenLastSentAt: Foundation.Date?
+  public let apnsEnvironment: Swift.String
+  public let isScanning: Swift.Bool
+  public let pendingBatches: Swift.Int
+  public let lastScanAt: Foundation.Date?
+  public let lastScanBeaconCount: Swift.Int?
+  public let lastSyncAt: Foundation.Date?
+  public let lastSyncSuccess: Swift.Bool?
+  public let lastSyncBeaconCount: Swift.Int?
+  public let lastPushReceivedAt: Foundation.Date?
+  public let recentErrors: [Swift.String]
+  public let sdkVersion: Swift.String
+  public let authorizationStatus: Swift.String
+  public let bluetoothState: Swift.String
+  public let backgroundRefreshStatus: Swift.String
+  public let backgroundTasksRegistered: Swift.Bool
+  public let detectionReadiness: Swift.String
+  public let backgroundModes: [Swift.String]
+  public let wifiStatus: Swift.String
+  public var adaptiveSampling: BearoundSDK.BeAroundSamplingDiagnostics
+  public func summary() -> Swift.String
+}
+public struct BeAroundSamplingDiagnostics : Swift.Equatable {
+  public var generation: Swift.UInt64 {
+    get
+  }
+  public var state: Swift.String {
+    get
+  }
+  public var source: Swift.String {
+    get
+  }
+  public var confidence: Swift.String {
+    get
+  }
+  public var reason: Swift.String {
+    get
+  }
+  public var evidenceAgeMs: Swift.Int64? {
+    get
+  }
+  public var contextStable: Swift.Bool {
+    get
+  }
+  public var mode: Swift.String {
+    get
+  }
+  public var capability: Swift.String {
+    get
+  }
+  public var contextIntervalMs: Swift.Int64 {
+    get
+  }
+  public var summaryIntervalMs: Swift.Int64 {
+    get
+  }
+  public var liveIntervalMs: Swift.Int64 {
+    get
+  }
+  public var uniqueSamples: Swift.Int64 {
+    get
+  }
+  public var cachedCallbacks: Swift.Int64 {
+    get
+  }
+  public var buckets: Swift.Int {
+    get
+  }
+  public var gaps: Swift.Int {
+    get
+  }
+  public var liveAttempts: Swift.Int64 {
+    get
+  }
+  public var summaryAttempts: Swift.Int64 {
+    get
+  }
+  public var transitionAttempts: Swift.Int64 {
+    get
+  }
+  public var serializedBytes: Swift.Int64 {
+    get
+  }
+  public var failures: Swift.Int64 {
+    get
+  }
+  public var retryLagMs: Swift.Int64 {
+    get
+  }
+  public var clockUncertainties: Swift.Int64 {
+    get
+  }
+  public var policyDenials: Swift.Int64 {
+    get
+  }
+  public var archiveOnlyAcknowledgements: Swift.Int64 {
+    get
+  }
+  public var pendingHistoryAcknowledgements: Swift.Int64 {
+    get
+  }
+  public var manifestGaps: Swift.Int64 {
+    get
+  }
+  public var capabilityInvalidations: Swift.Int64 {
+    get
+  }
+  public var nextContextDeadlineMonotonicMs: Swift.Int64? {
+    get
+  }
+  public var nextSummaryDeadlineMonotonicMs: Swift.Int64? {
+    get
+  }
+  public var nextLiveDeadlineMonotonicMs: Swift.Int64? {
+    get
+  }
+  public var complementaryReads: Swift.Int64 {
+    get
+  }
+  public var complementaryCacheReads: Swift.Int64 {
+    get
+  }
+  public init()
+  public static func == (a: BearoundSDK.BeAroundSamplingDiagnostics, b: BearoundSDK.BeAroundSamplingDiagnostics) -> Swift.Bool
+}
+public enum BearoundErrorCode : Swift.Int {
+  case locationPermissionRequired
+  case locationPermissionDenied
+  case notConfigured
+  case backgroundModesMissing
+  case rangingUnstable
+  case syncCircuitOpen
+  case noScanAuthorization
+  case registerFailed
+  case storageFailure
+  case invalidPayload
+  case regionMonitoringDenied
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public struct DataCollectionPolicy : Swift.Equatable {
+  public let advertisingId: Swift.Bool
+  public let location: Swift.Bool
+  public let wifi: Swift.Bool
+  public let motionSensors: Swift.Bool
+  public init(advertisingId: Swift.Bool, location: Swift.Bool, wifi: Swift.Bool)
+  public init(advertisingId: Swift.Bool = true, location: Swift.Bool = true, wifi: Swift.Bool = true, motionSensors: Swift.Bool? = nil)
+  public static let allEnabled: BearoundSDK.DataCollectionPolicy
+  public static func == (a: BearoundSDK.DataCollectionPolicy, b: BearoundSDK.DataCollectionPolicy) -> Swift.Bool
+}
+public enum BeAroundDetectionReadiness : Swift.String {
+  case full
+  case backgroundBle
+  case foregroundOnly
+  case blind
+  public var explanation: Swift.String {
+    get
+  }
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum ScanPrecision : Swift.String, Swift.CaseIterable {
+  case high
+  case medium
+  case low
+  public init?(rawValue: Swift.String)
+  public typealias AllCases = [BearoundSDK.ScanPrecision]
+  public typealias RawValue = Swift.String
+  nonisolated public static var allCases: [BearoundSDK.ScanPrecision] {
+    get
+  }
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public enum MaxQueuedPayloads : Swift.Int, Swift.CaseIterable {
+  case small
+  case medium
+  case large
+  case xlarge
+  public var value: Swift.Int {
+    get
+  }
+  public init?(rawValue: Swift.Int)
+  public typealias AllCases = [BearoundSDK.MaxQueuedPayloads]
+  public typealias RawValue = Swift.Int
+  nonisolated public static var allCases: [BearoundSDK.MaxQueuedPayloads] {
+    get
+  }
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+public enum PresenceHeartbeatDefaults {
+  public static let interval: Swift.Double
+  public static let minimumAcceptedInterval: Swift.Double
+  public static let maximumAcceptedInterval: Swift.Double
+}
+public enum PeriodicReconciliationDefaults {
+  public static let interval: Swift.Double
+  public static let scanDuration: Swift.Double
+  public static let minimumAcceptedInterval: Swift.Double
+  public static let maximumAcceptedInterval: Swift.Double
+  public static let minimumScanDuration: Swift.Double
+  public static let maximumScanDuration: Swift.Double
+}
+public struct SDKConfiguration {
+  public let appId: Swift.String
+  public let businessToken: Swift.String
+  public let scanPrecision: BearoundSDK.ScanPrecision
+  public let maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads
+  public let technology: Swift.String
+  public let periodicReconciliationEnabled: Swift.Bool
+  public let periodicReconciliationInterval: Foundation.TimeInterval
+  public let periodicScanDuration: Foundation.TimeInterval
+  public let presenceHeartbeatInterval: Foundation.TimeInterval
+  public let collectAdvertisingId: Swift.Bool
+  public let collectLocation: Swift.Bool
+  public let collectWifi: Swift.Bool
+  public let adaptiveSamplingEnabled: Swift.Bool
+  public let collectMotionSensors: Swift.Bool?
+  public init(businessToken: Swift.String, scanPrecision: BearoundSDK.ScanPrecision, maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads, technology: Swift.String, periodicReconciliationEnabled: Swift.Bool, periodicReconciliationInterval: Foundation.TimeInterval, periodicScanDuration: Foundation.TimeInterval, presenceHeartbeatInterval: Foundation.TimeInterval, collectAdvertisingId: Swift.Bool, collectLocation: Swift.Bool, collectWifi: Swift.Bool)
+  public init(businessToken: Swift.String, scanPrecision: BearoundSDK.ScanPrecision = .high, maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads = .medium, technology: Swift.String = "ios-native", periodicReconciliationEnabled: Swift.Bool = true, periodicReconciliationInterval: Foundation.TimeInterval = PeriodicReconciliationDefaults.interval, periodicScanDuration: Foundation.TimeInterval = PeriodicReconciliationDefaults.scanDuration, presenceHeartbeatInterval: Foundation.TimeInterval = PresenceHeartbeatDefaults.interval, collectAdvertisingId: Swift.Bool = true, collectLocation: Swift.Bool = true, collectWifi: Swift.Bool = true, adaptiveSamplingEnabled: Swift.Bool = true, collectMotionSensors: Swift.Bool? = nil)
+}
+public struct UserProperties {
+  public var internalId: Swift.String?
+  public var email: Swift.String?
+  public var name: Swift.String?
+  public var customProperties: [Swift.String : Swift.String]
+  public init(internalId: Swift.String? = nil, email: Swift.String? = nil, name: Swift.String? = nil, customProperties: [Swift.String : Swift.String] = [:])
+}
+public enum AppStateMonitor {
+  public enum Tag : Swift.String {
+    case foreground
+    case background
+    case backgroundLocked
+    case terminated
+    public init?(rawValue: Swift.String)
+    public typealias RawValue = Swift.String
+    public var rawValue: Swift.String {
+      get
+    }
+  }
+  public static func currentTag() -> BearoundSDK.AppStateMonitor.Tag
+}
+public enum DetectionLogStore {
+  public static func append(type: Swift.String, detail: Swift.String)
+  public static func readJSON() -> Swift.String
+  public static func clear()
+}
+public protocol BeAroundSDKDelegate : AnyObject {
+  func didUpdateBeacons(_ beacons: [BearoundSDK.Beacon])
+  func didFailWithError(_ error: any Swift.Error)
+  func didChangeScanning(isScanning: Swift.Bool)
+  func willStartSync(beaconCount: Swift.Int)
+  func didCompleteSync(beaconCount: Swift.Int, success: Swift.Bool, error: (any Swift.Error)?)
+  func didDetectBeaconInBackground(beacons: [BearoundSDK.Beacon])
+  func didEnterBeaconRegion()
+  func didExitBeaconRegion()
+  func didChangeActiveScanState(isActive: Swift.Bool)
+  func didEnterBluetoothZone()
+  func didExitBluetoothZone()
+  func didChangeBluetoothScanMode(_ mode: BearoundSDK.BluetoothScanMode, nextIdleScanAt: Foundation.Date?)
+  func didCompletePushScan(beaconsFound: Swift.Int, ingestStarted: Swift.Bool, pendingBatches: Swift.Int)
+}
+extension BearoundSDK.BeAroundSDKDelegate {
+  public func didFailWithError(_: any Swift.Error)
+  public func didChangeScanning(isScanning _: Swift.Bool)
+  public func willStartSync(beaconCount _: Swift.Int)
+  public func didCompleteSync(beaconCount _: Swift.Int, success _: Swift.Bool, error _: (any Swift.Error)?)
+  public func didDetectBeaconInBackground(beacons _: [BearoundSDK.Beacon])
+  public func didEnterBeaconRegion()
+  public func didExitBeaconRegion()
+  public func didChangeActiveScanState(isActive _: Swift.Bool)
+  public func didEnterBluetoothZone()
+  public func didExitBluetoothZone()
+  public func didChangeBluetoothScanMode(_: BearoundSDK.BluetoothScanMode, nextIdleScanAt _: Foundation.Date?)
+  public func didCompletePushScan(beaconsFound _: Swift.Int, ingestStarted _: Swift.Bool, pendingBatches _: Swift.Int)
+}
+public enum BearoundPushCategory {
+  public static let image: Swift.String
+  public static let twoImages: Swift.String
+  public static let carousel: Swift.String
+  public static let play: Swift.String
+  public static let contentExtension: [Swift.String]
+}
+@_hasMissingDesignatedInitializers @available(iOS 13.0, *)
+public class BackgroundTaskManager {
+  public static let shared: BearoundSDK.BackgroundTaskManager
+  public static let syncTaskIdentifier: Swift.String
+  public static let processingTaskIdentifier: Swift.String
+  public var tasksRegistered: Swift.Bool {
+    get
+  }
+  public func registerTasks()
+  public func scheduleSync()
+  public func scheduleProcessingTask()
+  public func cancelPendingTasks()
+  public func cancelPeriodicReconciliation()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @available(*, deprecated, message: "No-op: BGTaskScheduler requires iOS 13+, which is already the SDK floor. Will be removed in a future major.")
+public class BackgroundTaskManagerLegacy {
+  public static let shared: BearoundSDK.BackgroundTaskManagerLegacy
+  public func registerTasks()
+  public func scheduleSync()
+  public func scheduleProcessingTask()
+  public func cancelPendingTasks()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class SDKConfigStorage {
+  @objc deinit
+}
+public enum BeAroundLocationAuthorization : Swift.String {
+  case whenInUse
+  case always
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers public class BeAroundSDK {
+  public static let shared: BearoundSDK.BeAroundSDK
+  public static var version: Swift.String {
+    get
+  }
+  weak public var delegate: (any BearoundSDK.BeAroundSDKDelegate)?
+  public var isScanning: Swift.Bool {
+    get
+  }
+  public var currentScanPrecision: BearoundSDK.ScanPrecision? {
+    get
+  }
+  public var bleDiagnosticInfo: Swift.String {
+    get
+  }
+  public var pendingBatchCount: Swift.Int {
+    get
+  }
+  public var pendingBatches: [[BearoundSDK.Beacon]] {
+    get
+  }
+  public func diagnostics() -> BearoundSDK.BeAroundDiagnostics
+  @objc deinit
+  public func configure(businessToken: Swift.String, scanPrecision: BearoundSDK.ScanPrecision, maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads, technology: Swift.String, periodicReconciliationEnabled: Swift.Bool, periodicReconciliationInterval: Foundation.TimeInterval, periodicScanDuration: Foundation.TimeInterval, presenceHeartbeatInterval: Foundation.TimeInterval, collectAdvertisingId: Swift.Bool, collectLocation: Swift.Bool, collectWifi: Swift.Bool)
+  public func configure(businessToken: Swift.String, scanPrecision: BearoundSDK.ScanPrecision = .high, maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads = .medium, technology: Swift.String = "ios-native", periodicReconciliationEnabled: Swift.Bool = true, periodicReconciliationInterval: Foundation.TimeInterval = PeriodicReconciliationDefaults.interval, periodicScanDuration: Foundation.TimeInterval = PeriodicReconciliationDefaults.scanDuration, presenceHeartbeatInterval: Foundation.TimeInterval = PresenceHeartbeatDefaults.interval, collectAdvertisingId: Swift.Bool = true, collectLocation: Swift.Bool = true, collectWifi: Swift.Bool = true, adaptiveSamplingEnabled: Swift.Bool = true, collectMotionSensors: Swift.Bool? = nil)
+  @available(*, deprecated, message: "The SDK never shows the ATT prompt by itself; drop requestTrackingOnStart and call requestTrackingAuthorization() when your app is ready.")
+  public func configure(businessToken: Swift.String, scanPrecision: BearoundSDK.ScanPrecision = .high, maxQueuedPayloads: BearoundSDK.MaxQueuedPayloads = .medium, technology: Swift.String = "ios-native", periodicReconciliationEnabled: Swift.Bool = true, periodicReconciliationInterval: Foundation.TimeInterval = PeriodicReconciliationDefaults.interval, periodicScanDuration: Foundation.TimeInterval = PeriodicReconciliationDefaults.scanDuration, requestTrackingOnStart: Swift.Bool, presenceHeartbeatInterval: Foundation.TimeInterval = PresenceHeartbeatDefaults.interval, collectAdvertisingId: Swift.Bool = true, collectLocation: Swift.Bool = true, collectWifi: Swift.Bool = true)
+  public func setErrorReportingEnabled(_ enabled: Swift.Bool)
+  public func setUserProperties(_ properties: BearoundSDK.UserProperties)
+  public func clearUserProperties()
+  public func setPushToken(_ token: Swift.String)
+  public func startScanning()
+  public func stopScanning()
+  public static func isLocationAvailable() -> Swift.Bool
+  public static func authorizationStatus() -> CoreLocation.CLAuthorizationStatus
+  public var detectionReadiness: BearoundSDK.BeAroundDetectionReadiness {
+    get
+  }
+  public func requestLocationAuthorization(_ level: BearoundSDK.BeAroundLocationAuthorization = .always)
+  public func requestTrackingAuthorization(completion: ((Swift.String) -> Swift.Void)? = nil)
+  public static func trackingAuthorizationStatus() -> Swift.String
+  public func getDetectionLogJson() -> Swift.String
+  public func clearDetectionLog()
+  public func registerBackgroundTasks()
+  public static var backgroundURLSessionIdentifier: Swift.String {
+    get
+  }
+  public func handleBackgroundURLSessionEvents(identifier: Swift.String, completionHandler: @escaping () -> Swift.Void)
+  public struct BackgroundScanInfo {
+    public let beaconsFound: Swift.Int
+    public let ingestStarted: Swift.Bool
+    public let pendingBatches: Swift.Int
+  }
+  public var lastBackgroundScanInfo: BearoundSDK.BeAroundSDK.BackgroundScanInfo? {
+    get
+  }
+  public func performBackgroundSync(trigger: Swift.String = "background_sync", completion: @escaping (Swift.Bool) -> Swift.Void)
+  public func trackNotificationReceived(userInfo: [Swift.AnyHashable : Any])
+  public func trackNotificationOpened(userInfo: [Swift.AnyHashable : Any])
+  public func handleNotificationResponse(_ response: UserNotifications.UNNotificationResponse)
+  public func performBackgroundBLERefreshAndSync(bleScanDuration: Foundation.TimeInterval = 10.0, trigger: Swift.String = "bg_task", completion: @escaping (Swift.Bool) -> Swift.Void)
+  public func performBackgroundFetch(completion: @escaping (Swift.Bool) -> Swift.Void)
+}
+public enum BluetoothScanMode : Swift.String {
+  case idle
+  case active
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+extension BearoundSDK.BeaconDiscoverySource : Swift.Equatable {}
+extension BearoundSDK.BeaconDiscoverySource : Swift.Hashable {}
+extension BearoundSDK.BeaconDiscoverySource : Swift.RawRepresentable {}
+extension BearoundSDK.BeaconProximity : Swift.Equatable {}
+extension BearoundSDK.BeaconProximity : Swift.Hashable {}
+extension BearoundSDK.BeaconProximity : Swift.RawRepresentable {}
+extension BearoundSDK.BearoundErrorCode : Swift.Equatable {}
+extension BearoundSDK.BearoundErrorCode : Swift.Hashable {}
+extension BearoundSDK.BearoundErrorCode : Swift.RawRepresentable {}
+extension BearoundSDK.BeAroundDetectionReadiness : Swift.Equatable {}
+extension BearoundSDK.BeAroundDetectionReadiness : Swift.Hashable {}
+extension BearoundSDK.BeAroundDetectionReadiness : Swift.RawRepresentable {}
+extension BearoundSDK.ScanPrecision : Swift.Equatable {}
+extension BearoundSDK.ScanPrecision : Swift.Hashable {}
+extension BearoundSDK.ScanPrecision : Swift.RawRepresentable {}
+extension BearoundSDK.MaxQueuedPayloads : Swift.Equatable {}
+extension BearoundSDK.MaxQueuedPayloads : Swift.Hashable {}
+extension BearoundSDK.MaxQueuedPayloads : Swift.RawRepresentable {}
+extension BearoundSDK.AppStateMonitor.Tag : Swift.Equatable {}
+extension BearoundSDK.AppStateMonitor.Tag : Swift.Hashable {}
+extension BearoundSDK.AppStateMonitor.Tag : Swift.RawRepresentable {}
+extension BearoundSDK.BeAroundLocationAuthorization : Swift.Equatable {}
+extension BearoundSDK.BeAroundLocationAuthorization : Swift.Hashable {}
+extension BearoundSDK.BeAroundLocationAuthorization : Swift.RawRepresentable {}
+extension BearoundSDK.BluetoothScanMode : Swift.Equatable {}
+extension BearoundSDK.BluetoothScanMode : Swift.Hashable {}
+extension BearoundSDK.BluetoothScanMode : Swift.RawRepresentable {}
