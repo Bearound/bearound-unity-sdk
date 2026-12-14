@@ -55,6 +55,23 @@ case "$NAME" in
     plutil -p "$APP/Info.plist" | grep -E 'NSBluetoothAlwaysUsageDescription|NSLocationWhenInUseUsageDescription|NSLocationAlwaysAndWhenInUseUsageDescription|NSMotionUsageDescription|BearoundAppDelegateProxyEnabled'
     ;;
   ios-device)
-    echo "Xcode project written to $DIR/Builds/ios-device. Open it in Xcode to sign and run."
+    if [ -z "${BEAROUND_PROOF_TEAM:-}" ]; then
+      echo "Xcode project written to $DIR/Builds/ios-device."
+      echo "Set BEAROUND_PROOF_TEAM to a development team id to build and sign it from the command line."
+      exit 0
+    fi
+    PROJECT="$DIR/Builds/ios-device/Unity-iPhone.xcodeproj"
+    DERIVED="$DIR/Builds/ios-device/DerivedData"
+    WORKSPACE="$DIR/Builds/ios-device/Unity-iPhone.xcworkspace"
+    if [ -d "$WORKSPACE" ]; then CONTAINER=(-workspace "$WORKSPACE"); else CONTAINER=(-project "$PROJECT"); fi
+    xcodebuild "${CONTAINER[@]}" -scheme Unity-iPhone -configuration Release -sdk iphoneos \
+      -derivedDataPath "$DERIVED" DEVELOPMENT_TEAM="$BEAROUND_PROOF_TEAM" CODE_SIGN_STYLE=Automatic build
+    RC=$?
+    if [ $RC -ne 0 ]; then
+      echo "xcodebuild failed with $RC" >&2
+      exit $RC
+    fi
+    APP=$(echo "$DERIVED"/Build/Products/Release-iphoneos/*.app(N[1]))
+    echo "== App: $APP"
     ;;
 esac

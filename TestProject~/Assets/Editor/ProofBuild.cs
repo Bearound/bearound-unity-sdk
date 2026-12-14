@@ -36,11 +36,14 @@ namespace BearoundProof.Editor
             var minSdk = Math.Max(25, (int)PlayerSettings.Android.minSdkVersion);
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)minSdk;
             PlayerSettings.iOS.targetOSVersionString = "15.0";
+            // The proof asks for location permission through UnityEngine.Input.location, and the player build requires this text.
+            PlayerSettings.iOS.locationUsageDescription = "Location is used to detect nearby beacons.";
 
             ConfigurePlugin(PackageRoot + "Android/bearound-unity-bridge.aar", BuildTarget.Android, false);
             ConfigurePlugin(PackageRoot + "iOS/BearoundSDK.xcframework", BuildTarget.iOS, true);
             ConfigurePlugin(PackageRoot + "iOS/BearoundUnityBridge.xcframework", BuildTarget.iOS, true);
             ConfigurePlugin(PackageRoot + "iOS/BearoundUnityNative.mm", BuildTarget.iOS, false);
+            ConfigurePlugin("Assets/Plugins/iOS/ProofNative.mm", BuildTarget.iOS, false, "CoreLocation;BackgroundTasks");
 
             AssetDatabase.SaveAssets();
             Debug.Log($"{Tag} Prepare done. androidMinSdk={minSdk} iosTarget=15.0 appId={AppId}");
@@ -117,7 +120,7 @@ namespace BearoundProof.Editor
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         }
 
-        static void ConfigurePlugin(string path, BuildTarget only, bool embed)
+        static void ConfigurePlugin(string path, BuildTarget only, bool embed, string frameworks = null)
         {
             var importer = AssetImporter.GetAtPath(path) as PluginImporter;
             if (importer == null)
@@ -130,6 +133,7 @@ namespace BearoundProof.Editor
             foreach (var target in new[] { BuildTarget.Android, BuildTarget.iOS })
                 importer.SetCompatibleWithPlatform(target, target == only);
             if (embed) importer.SetPlatformData(only, "AddToEmbeddedBinaries", "true");
+            if (frameworks != null) importer.SetPlatformData(only, "FrameworkDependencies", frameworks);
             importer.SaveAndReimport();
             Debug.Log($"{Tag} plugin settings applied: {path} platform={only} embed={embed}");
         }
