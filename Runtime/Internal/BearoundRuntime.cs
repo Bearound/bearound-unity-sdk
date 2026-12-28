@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
@@ -15,18 +14,9 @@ namespace BearoundSDK.Internal
 
         const string Tag = "[BearoundUnity]";
         const int MaxMessagesPerFrame = 64;
-        const int MaxQueuedEvents = 256;
-
-        struct Message
-        {
-            public string SessionId, Kind, RequestId, Name, Json;
-        }
 
         static IBridgeChannel s_channel;
-        static ConcurrentQueue<Message> s_queue = new ConcurrentQueue<Message>();
-        // Events currently in the queue, and how many of the oldest ones are marked to be skipped.
-        static int s_eventsQueued;
-        static int s_eventsToSkip;
+        static volatile BridgeMessageQueue s_queue = new BridgeMessageQueue();
         static Dictionary<string, TaskCompletionSource<IDictionary<string, object>>> s_pending =
             new Dictionary<string, TaskCompletionSource<IDictionary<string, object>>>();
         static string s_sessionId;
@@ -45,9 +35,7 @@ namespace BearoundSDK.Internal
             Application.quitting -= Shutdown;
             Application.unloading -= Shutdown;
             s_channel = null;
-            s_queue = new ConcurrentQueue<Message>();
-            s_eventsQueued = 0;
-            s_eventsToSkip = 0;
+            s_queue = new BridgeMessageQueue();
             s_pending = new Dictionary<string, TaskCompletionSource<IDictionary<string, object>>>();
             s_sessionId = null;
             s_mainThreadId = 0;
@@ -58,6 +46,9 @@ namespace BearoundSDK.Internal
             s_failMessage = null;
             s_dispatcherObject = null;
             Bearound.ClearEvents();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            AndroidPermissions.Abort();
+#endif
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -109,15 +100,7 @@ namespace BearoundSDK.Internal
         {
             try
             {
-                var queue = s_queue;
-                if (queue == null) return;
-                if (kind == "event")
-                {
-                    int queued = Interlocked.Increment(ref s_eventsQueued);
-                    if (queued - Volatile.Read(ref s_eventsToSkip) > MaxQueuedEvents)
-                        Interlocked.Increment(ref s_eventsToSkip);
-                }
-                queue.Enqueue(new Message { SessionId = sessionId, Kind = kind, RequestId = requestId, Name = name, Json = json });
+                s_queue.Enqueue(new BridgeMessage { SessionId = sessionId, Kind = kind, RequestId = requestId, Name = name, Json = json });
             }
             catch (Exception)
             {
@@ -128,6 +111,9 @@ namespace BearoundSDK.Internal
         internal static void Drain()
         {
             if (!s_initialized || s_closed) return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            AndroidPermissions.Tick();
+#endif
             if (s_channel is StubBridgeChannel stub) stub.Pump();
 
             for (int i = 0; i < MaxMessagesPerFrame && !s_closed && s_queue.TryDequeue(out var message); i++)
@@ -137,27 +123,15 @@ namespace BearoundSDK.Internal
             }
         }
 
-        static void Handle(Message m)
+        static void Handle(BridgeMessage m)
         {
-            if (m.Kind == "event")
-            {
-                Interlocked.Decrement(ref s_eventsQueued);
-                // The queue is bounded: skip credits mean the oldest events are dropped.
-                int skip = Volatile.Read(ref s_eventsToSkip);
-                while (skip > 0)
-                {
-                    if (Interlocked.CompareExchange(ref s_eventsToSkip, skip - 1, skip) == skip) return;
-                    skip = Volatile.Read(ref s_eventsToSkip);
-                }
-            }
-
             if (m.SessionId != s_sessionId) return;
 
             if (m.Kind == "response") HandleResponse(m);
             else if (m.Kind == "event") HandleEvent(m);
         }
 
-        static void HandleResponse(Message m)
+        static void HandleResponse(BridgeMessage m)
         {
             if (m.RequestId == null || !s_pending.TryGetValue(m.RequestId, out var tcs)) return;
             s_pending.Remove(m.RequestId);
@@ -185,7 +159,7 @@ namespace BearoundSDK.Internal
             }
         }
 
-        static void HandleEvent(Message m)
+        static void HandleEvent(BridgeMessage m)
         {
             switch (m.Name)
             {
@@ -213,13 +187,20 @@ namespace BearoundSDK.Internal
             return MiniJson.Parse(json) as Dictionary<string, object> ?? new Dictionary<string, object>();
         }
 
-        // Public API entry: main thread only.
-        internal static Task<IDictionary<string, object>> Call(string action, Dictionary<string, object> args)
+        internal static bool IsClosed => s_closed;
+
+        // Every public API entry: main thread only.
+        internal static void EnsureMainThread()
         {
             if (s_mainThreadId == 0)
                 throw new InvalidOperationException("The BeAround runtime is not initialized. It starts when the player starts.");
             if (Thread.CurrentThread.ManagedThreadId != s_mainThreadId)
                 throw new InvalidOperationException("BeAround calls must be made from the Unity main thread.");
+        }
+
+        internal static Task<IDictionary<string, object>> Call(string action, Dictionary<string, object> args)
+        {
+            EnsureMainThread();
             return Send(action, args, false);
         }
 
@@ -303,6 +284,10 @@ namespace BearoundSDK.Internal
             s_pending = new Dictionary<string, TaskCompletionSource<IDictionary<string, object>>>();
             foreach (var tcs in pending.Values)
                 tcs.TrySetException(new BearoundException("SESSION_CLOSED", "The BeAround session was closed before the call completed."));
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            AndroidPermissions.Abort();
+#endif
 
             var go = s_dispatcherObject;
             s_dispatcherObject = null;

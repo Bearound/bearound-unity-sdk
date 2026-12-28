@@ -13,8 +13,22 @@
       },
       {
         "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "BearoundUnityBridge"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "BearoundUnityBridge"
+      },
+      {
+        "kind": "Import",
+        "name": "UserNotifications",
+        "printedName": "UserNotifications",
         "declKind": "Import",
         "moduleName": "BearoundUnityBridge"
       },
@@ -724,84 +738,112 @@
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
-      "offset": 580,
+      "offset": 626,
       "length": 7,
       "value": "\"unity\""
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 619,
+      "offset": 665,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
-      "offset": 650,
+      "offset": 696,
       "length": 7,
       "value": "\"0.1.0\""
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 699,
+      "offset": 745,
       "length": 2,
       "value": "50"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
-      "offset": 744,
+      "offset": 790,
       "length": 35,
       "value": "\"io.bearound.unity.configSignature\""
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
-      "offset": 906,
+      "offset": 952,
       "length": 26,
       "value": "\"io.bearound.unity.invoke\""
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
-      "offset": 985,
+      "offset": 1031,
       "length": 28,
       "value": "\"io.bearound.unity.delivery\""
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "Array",
-      "offset": 1281,
+      "offset": 1327,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "Array",
+      "offset": 5043,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "Array",
+      "offset": 5100,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "BooleanLiteral",
-      "offset": 9275,
+      "offset": 5216,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 11903,
+      "offset": 5347,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "BooleanLiteral",
+      "offset": 16745,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "kind": "IntegerLiteral",
+      "offset": 19373,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 11909,
+      "offset": 19379,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
-      "offset": 12056,
+      "offset": 19526,
       "length": 9,
       "value": "1000000"
     }

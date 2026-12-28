@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Builds the Objective-C harness for the iOS simulator and runs it on a dedicated device.
-# Usage: run.sh [late]   ("late" boots the variant that bootstraps from a launch notification)
+# Usage: [PERMISSION=grant|revoke|reset] run.sh [late]   ("late" boots the variant that bootstraps from a launch notification)
 set -euo pipefail
 
 HERE="${0:A:h}"
@@ -10,7 +10,7 @@ BUILD="$HERE/build/$VARIANT"
 APP="$BUILD/Harness.app"
 SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 SLICE="ios-arm64_x86_64-simulator"
-DEVICE_NAME="BearoundUnityProof"
+DEVICE_NAME="${DEVICE_NAME:-BearoundUnityProof}"
 BUNDLE_ID="io.bearound.unity.harness"
 
 DEFINES=()
@@ -46,13 +46,16 @@ xcrun simctl bootstatus "$UDID" -b >/dev/null
 
 xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
 xcrun simctl install "$UDID" "$APP"
+# PERMISSION=grant|revoke|reset sets the location state for the app before launch.
+if [[ -n "${PERMISSION:-}" ]]; then xcrun simctl privacy "$UDID" "$PERMISSION" location "$BUNDLE_ID"; fi
 
 LOG="$BUILD/run.log"
+STARTED="$(date "+%Y-%m-%d %H:%M:%S")"
 xcrun simctl launch "$UDID" "$BUNDLE_ID"
 sleep 12
 xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
 # NSLog and the SDK's own logging, plus anything the system reports as an error for the app.
-xcrun simctl spawn "$UDID" log show --last 2m --style compact --predicate 'process == "Harness" AND (NOT subsystem BEGINSWITH "com.apple" OR eventMessage CONTAINS "BGTask" OR messageType == "error" OR messageType == "fault")' > "$LOG" 2>&1
+xcrun simctl spawn "$UDID" log show --start "$STARTED" --style compact --predicate 'process == "Harness" AND (NOT subsystem BEGINSWITH "com.apple" OR eventMessage CONTAINS "BGTask" OR messageType == "error" OR messageType == "fault")' > "$LOG" 2>&1
 xcrun simctl shutdown "$UDID"
 
 cat "$LOG"

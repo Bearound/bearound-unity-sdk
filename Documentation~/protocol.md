@@ -144,6 +144,44 @@ Args: `{}`. Result: `{ "status": "accepted" }`.
 
 Args: `{}`. Result: `{ "status": "reached", "isScanning": true }`.
 
+### requestForegroundPermissions, checkPermissions
+
+Answered by the iOS bridge. Android resolves both in C# with `UnityEngine.Android.Permission` and never sends them
+over the channel. `checkPermissions` responds with the current state and shows no dialog.
+
+`requestForegroundPermissions` asks for location "While Using the App" when the status is undetermined and responds
+when the status is decided. It responds with the current state, without waiting, when there is nothing to ask (status
+already decided, or location services off). A pending request also responds with the state at that moment when the
+app returns to the foreground after going to the background, and 300 s after it started. Requests that arrive while
+one is waiting for the answer join that wait and receive the same result, read once when the wait ends. A wait
+belongs to one session. Each request is checked against the connected session when it is handled: one from a session
+that is no longer connected asks for nothing and gets no response, and a session change releases the waiting requests
+of the session that left.
+
+Args: `{}`.
+
+Result:
+
+```json
+{ "status": "reached", "canScan": true, "bluetooth": true, "bluetoothAdvertise": true,
+  "location": true, "nearbyWifiDevices": true, "notifications": true }
+```
+
+All six keys are booleans. `canScan` tells whether beacon detection can start. A missing key reads as `false`, which
+is what the Editor stub answers.
+
+On iOS: `location` is true for "While Using" or "Always"; `bluetooth` and `bluetoothAdvertise` are true when Bluetooth
+is allowed; `nearbyWifiDevices` is always true; `notifications` reflects the current notification setting, is never
+requested, and is `false` when the setting is not read within 2 s. `canScan` is the native SDK's detection readiness
+being anything but `blind`: Bluetooth neither denied nor restricted, or location authorized with location services
+on and Precise Location on. These actions never ask for Bluetooth: the native SDK creates its central manager when
+it is first used, at launch, and that is when iOS shows the Bluetooth alert.
+
+On Android (C# side): `canScan` is `BLUETOOTH_SCAN` on API 31 and newer, `ACCESS_FINE_LOCATION` on API 29 and 30,
+and fine or coarse location on API 28 and older. When precise location is missing on API 31 and newer, fine and
+coarse go in the same request. A request whose results never come back completes with the current state after
+300 s.
+
 ## Events
 
 | name | payload |
