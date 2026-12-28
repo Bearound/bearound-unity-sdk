@@ -16,22 +16,22 @@ namespace BearoundProof
 
         float DrawOverview(BearoundPermissions p, bool denied)
         {
-            Center(24, "BeAroundScan", 26, Ink, true);
+            Center(24, "BeAroundScan", 24, Ink, true);
             Center(50, _latest.Count + (_latest.Count == 1 ? " beacon" : " beacons"), 13, Muted);
             Text(302, 23, 72, "Ajustes", 13, Primary, false, TextAnchor.MiddleRight);
             if (Tap(303, 0, 85, 48)) OpenSettings();
 
-            Box(71, 67, 248, 38, Rgb(0x058876), 19);
+            Box(63, 67, 264, 38, Rgb(0x058876), 19);
             for (int i = 0; i < 2; i++)
             {
-                int x = 93 + 18 * i;
+                int x = 84 + 18 * i;
                 Box(x - 7, 79, 14, 14, Color.white, 7);
                 Box(x - 3, 83, 7, 7, i == 0 ? Rgb(0x14753B) : Rgb(0xAD5500), 4);
             }
-            Text(130, 86, 170, "Abrir Debug · Dois Olhos", 13, Color.white, true);
-            Stroke(295, 82, 299, 86, 2, Color.white);
-            Stroke(299, 86, 295, 90, 2, Color.white);
-            if (Tap(71, 64, 248, 44)) SelectTab(3);
+            Text(119, 86, 181, "Abrir Debug · Dois Olhos", 13, Color.white, true);
+            Stroke(304, 82, 308, 86, 2, Color.white);
+            Stroke(308, 86, 304, 90, 2, Color.white);
+            if (Tap(63, 64, 264, 44)) SelectTab(3);
 
             Text(16, 133, 358, "Permissões", 16, Ink, true);
             Box(16, 150, 358, denied ? 149 : 99, Panel, 12);
@@ -106,10 +106,13 @@ namespace BearoundProof
                 IsAndroid ? "Bluetooth LE" : "CBCentralManager", 10, Muted);
 
             bool? state = permissionOnly ? _permissions?.Location : eye.Inside;
-            Color stateTint = state == true ? tint : Muted;
+            // A restored zone may have no new enter callback. Show observed activity
+            // without inventing a transition, an entry time or an entry count.
+            bool seeing = !permissionOnly && state == null && eye.Now > 0;
+            Color stateTint = state == true || seeing ? tint : Muted;
             Box(x + 12, y + 59, 9, 9, stateTint, 5);
             Text(x + 27, y + 64, 143, permissionOnly ? _location :
-                 state == null ? "Sem evento" : state.Value ? "DENTRO" : "FORA", 14, stateTint, true);
+                 seeing ? "DETECTANDO" : state == null ? "Sem evento" : state.Value ? "DENTRO" : "FORA", 14, stateTint, true);
 
             if (permissionOnly)
             {
