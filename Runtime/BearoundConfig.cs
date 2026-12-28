@@ -13,6 +13,9 @@ namespace BearoundSDK
         /// <summary>Optional. The native default applies when null.</summary>
         public BearoundScanPrecision? ScanPrecision;
 
+        // The test player exercises native queue limits without changing the public defaults.
+        internal int? MaxQueuedPayloads { get; set; }
+
         internal Dictionary<string, object> ToArgs()
         {
             if (string.IsNullOrWhiteSpace(BusinessToken))
@@ -28,6 +31,7 @@ namespace BearoundSDK
                     default: args["scanPrecision"] = "low"; break;
                 }
             }
+            if (MaxQueuedPayloads.HasValue) args["maxQueuedPayloads"] = MaxQueuedPayloads.Value;
             return args;
         }
     }

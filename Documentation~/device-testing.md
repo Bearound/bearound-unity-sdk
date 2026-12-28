@@ -1,0 +1,55 @@
+# Test BeAroundScan on a device
+
+[Unity SDK](../README.md) · [Bridge protocol](protocol.md)
+
+The scene uses the SDK under test. For a live sync, place a test business token in `TestProject~/Assets/Resources/bearound-proof-token.txt` before building. The path is ignored by Git. Keep test builds private because the asset is bundled with the app.
+
+## Build the sample
+
+From the repository root on macOS, choose one target. Set `UNITY` to your editor executable if it differs from the one in [build.sh](../TestProject~/build.sh).
+
+```sh
+./TestProject~/build.sh android
+./TestProject~/build.sh ios-device
+```
+
+The Android build writes `TestProject~/Builds/android/proof.apk`. The iOS build exports an Xcode project to `TestProject~/Builds/ios-device`. Open the generated workspace if one exists. Choose your development team, sign the app and run on a connected iPhone. Setting `BEAROUND_PROOF_TEAM` also enables the signed command-line build.
+
+## First run
+
+To verify an integration, use a physical device and a known beacon.
+
+1. Launch the installed app and check the native SDK version under **Configurações do SDK**.
+2. Compare `before_request` and `after_request` with the system settings. On Android 12 or newer, check that denying Nearby devices prevents the proof app from starting a scan.
+3. Allow Bluetooth and test with Location denied, then with Location allowed. Check for beacon callbacks and inspect new uploads separately. The proof app leaves Unity's location service off so it cannot populate the cache itself.
+4. Return from Settings and check the refreshed permissions. On iOS, the proof app offers a separate native Always request for background testing. The Unity package only requests foreground location.
+5. Background and reopen the app. Compare native activity with callbacks after resume. The default iOS export disables the app delegate proxy. Integrate push separately if your app needs silent notifications.
+
+## Explore the dashboard
+
+The Portuguese interface follows the [Android BearoundScan module](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan). The dashboard and its native diagnostics live in the test project.
+
+- **Beacons** shows permissions, scan state, the last sync and **Debug Geofence**. A missing region event displays `Sem evento`. **Eventos** opens the last 60 session messages, with Unity receipt times. An empty registration sync does not demonstrate beacon delivery.
+- **Pending / Synced** groups the latest snapshot using the SDK's `AlreadySynced` flag. Tap a beacon to pin it within its section. Sort by signal strength or major/minor. Scan state and pinning are local to the current session.
+- **Configurações do SDK** shows the native SDK version. The test player starts at HIGH with a 100-batch limit. Apply changes to update native configuration. **Consultar lotes pendentes** reads the native upload queue on demand. Some batches expose only a total. This queue is independent of the Unity event backlog. On iOS the location upgrade to Always is a separate action.
+- **Log** shows up to 1,200 observations, merging repeated sightings of the same beacon within a second. Select **Detalhado** or **Por Minuto**, then filter by state or source. **Limpar** clears the in-memory log. The UI does not store a full audit trail across process deaths.
+
+### Reading lifecycle labels
+
+| Label | Evidence |
+| --- | --- |
+| FG | The detection timestamp falls in an active Unity interval. |
+| BG | The detection timestamp falls between a Unity pause and its resume. System dialogs can also pause Unity. |
+| Terminated | A new process started without a foreground screen and the native layer recorded the sighting before the first foreground transition. This label describes a relaunch window. It cannot identify the reason the preceding process ended. |
+| ? | Missing or invalid timestamp, missing lifecycle history, or insufficient evidence to classify a pre-Unity sighting. |
+
+On iOS the proof checks for a previous foreground session and a new process still running in the background after three seconds, before its first foreground transition. On Android 16 and later, the test provider matches process-start records with the first Activity. Earlier Android versions do not expose the component information used here. If no native observation reaches the bridge after relaunch, the app has no sighting to label.
+
+While Unity is paused, callbacks can be delayed or evicted. Compare native logs with the in-app history before drawing conclusions about delivery. The configured sync interval can differ from observed upload times under adaptive sampling. Engine stripping is disabled only while building the test player to preserve the IMGUI skin. Managed stripping remains High.
+
+## Lifecycle checks
+
+1. Confirm the first live beacon and a successful native sync. Record the process ID and location authorization separately.
+2. Background the app for at least a minute. Check the native log during that interval. Reopen the app and check whether callbacks resume in the same process. Stop scanning and repeat to verify the manual stop is respected.
+3. With scanning enabled again, record the PID and terminate only the background test process. Observe before opening the app. A new PID, launch state and successful native sync establish different facts. On iOS the test app records lifecycle markers in `Documents/proof-marks.log`. A launch with no Unity callbacks can still contain native activity.
+4. Test swiping the app away separately. On Android also check Force stop and an explicit relaunch. OS scheduling, permissions and the reason for termination can change the outcome. Never depend on a guaranteed restart. Keep diagnostic logs and builds containing test credentials private.

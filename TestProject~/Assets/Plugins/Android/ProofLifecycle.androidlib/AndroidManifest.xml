@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider android:name="io.bearound.unity.proof.ProofLifecycleProvider"
+            android:authorities="${applicationId}.proof-lifecycle"
+            android:exported="false" android:initOrder="100" />
+    </application>
+</manifest>

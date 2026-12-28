@@ -13,6 +13,12 @@ static CLLocationManager *proofLocationManager = nil;
 static dispatch_queue_t proofMarksQueue = nil;
 static NSDateFormatter *proofMarksFormatter = nil;
 static NSString *proofMarksPath = nil;
+static int64_t proofProcessStartMs, proofFirstForegroundMs;
+static BOOL proofBackgroundLaunch;
+
+static int64_t ProofNowMs(void) {
+    return (int64_t)(NSDate.date.timeIntervalSince1970 * 1000);
+}
 
 // Appends one line to Documents/proof-marks.log. Safe from any thread; the file is opened, appended and closed per line.
 static void ProofWriteMark(NSString *text) {
@@ -91,6 +97,7 @@ static dispatch_source_t proofAliveTimer = nil;
     proofMarksFormatter.timeZone = [NSTimeZone timeZoneForSecondsFromGMT:0];
     proofMarksFormatter.dateFormat = @"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
 
+    proofProcessStartMs = ProofNowMs();
     ProofWriteMark(@"process_start");
     ProofWriteMark([NSString stringWithFormat:@"output_redirect=%@ stderrMode=%s tty=%@", outputRedirect ? @"YES" : @"NO", stderrMode, isTty ? @"YES" : @"NO"]);
 
@@ -98,6 +105,16 @@ static dispatch_source_t proofAliveTimer = nil;
     NSOperationQueue *mainQueue = [NSOperationQueue mainQueue];
 
     [center addObserverForName:UIApplicationDidFinishLaunchingNotification object:nil queue:mainQueue usingBlock:^(NSNotification *note) {
+        // UIApplication also starts normal launches in the background. Require a prior
+        // session and a separate background execution interval before the first UI.
+        if ([[NSUserDefaults standardUserDefaults] boolForKey:@"proof.hadForeground"]) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+                if (!proofFirstForegroundMs && UIApplication.sharedApplication.applicationState == UIApplicationStateBackground) {
+                    proofBackgroundLaunch = YES;
+                    ProofWriteMark(@"native_background_launch_confirmed");
+                }
+            });
+        }
         NSDictionary *info = note.userInfo;
         NSString *keys = @"none";
         if (info.count > 0) {
@@ -118,6 +135,11 @@ static dispatch_source_t proofAliveTimer = nil;
     for (NSNotificationName name in simple) {
         NSString *mark = simple[name];
         [center addObserverForName:name object:nil queue:mainQueue usingBlock:^(NSNotification *note) {
+            if (!proofFirstForegroundMs && ([name isEqualToString:UIApplicationWillEnterForegroundNotification] ||
+                                           [name isEqualToString:UIApplicationDidBecomeActiveNotification])) {
+                proofFirstForegroundMs = ProofNowMs();
+                [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"proof.hadForeground"];
+            }
             ProofWriteMark(mark);
             dispatch_sync(proofMarksQueue, ^{});
         }];
@@ -135,6 +157,9 @@ static dispatch_source_t proofAliveTimer = nil;
 @end
 
 extern "C" {
+
+int64_t proof_wake_start_ms(void) { return proofBackgroundLaunch ? proofProcessStartMs : 0; }
+int64_t proof_wake_end_ms(void) { return proofBackgroundLaunch ? proofFirstForegroundMs : 0; }
 
 void proof_mark(const char *text) {
     ProofWriteMark(text != NULL ? [NSString stringWithUTF8String:text] : @"");

@@ -13,6 +13,14 @@ namespace BearoundSDK
         public static event Action<BearoundError> OnError;
         public static event Action<IReadOnlyList<BearoundBeacon>> OnBeaconsUpdated;
 
+        internal static event Action<int> OnSyncStarted;
+        internal static event Action<(int Count, bool Success)> OnSyncCompleted;
+        internal static event Action<int> OnBackgroundDetection;
+        internal static event Action<bool> OnBeaconRegionChanged;
+        internal static event Action<bool> OnActiveScanChanged;
+
+        internal static string NativeSdkVersion => BearoundRuntime.NativeSdkVersion;
+
         /// <summary>True only in an Android or iOS player.</summary>
         public static bool IsSupported
         {
@@ -76,12 +84,22 @@ namespace BearoundSDK
         internal static void RaiseScanning(bool value) => Raise(OnScanningStateChanged, value);
         internal static void RaiseError(BearoundError value) => Raise(OnError, value);
         internal static void RaiseBeacons(IReadOnlyList<BearoundBeacon> value) => Raise(OnBeaconsUpdated, value);
+        internal static void RaiseSyncStarted(int value) => Raise(OnSyncStarted, value);
+        internal static void RaiseSyncCompleted(int count, bool success) => Raise(OnSyncCompleted, (count, success));
+        internal static void RaiseBackgroundDetection(int value) => Raise(OnBackgroundDetection, value);
+        internal static void RaiseBeaconRegion(bool value) => Raise(OnBeaconRegionChanged, value);
+        internal static void RaiseActiveScan(bool value) => Raise(OnActiveScanChanged, value);
 
         internal static void ClearEvents()
         {
             OnScanningStateChanged = null;
             OnError = null;
             OnBeaconsUpdated = null;
+            OnSyncStarted = null;
+            OnSyncCompleted = null;
+            OnBackgroundDetection = null;
+            OnBeaconRegionChanged = null;
+            OnActiveScanChanged = null;
         }
 
         // A throwing handler must not stop the other handlers or the drain loop.
