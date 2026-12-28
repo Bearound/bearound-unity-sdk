@@ -246,7 +246,9 @@ namespace BearoundProof
             DetectionSegments(0, DetectionViews, ref _detectionView);
             DetectionSegments(52, DetectionModes, ref _detectionMode);
             DetectionSegments(104, DetectionTypes, ref _detectionType);
-            RebuildDetectionLog();
+            // Keep the viewport stable as new sightings arrive. Incoming records still
+            // enter the bounded history while a previous page is being inspected.
+            if (_detectionNextBuild == 0 || (!Scrolling && _scroll < 222)) RebuildDetectionLog();
             string counts = $"FG:{_detectionForeground} BG:{_detectionBackground} Term.:{_detectionTerminated}";
             if (_detectionUnknown > 0) counts += $"  ?:{_detectionUnknown}";
             Text(16, 165, 270, counts, 12, Muted);
@@ -268,14 +270,14 @@ namespace BearoundProof
             }
             if (_detectionView == 1)
             {
-                for (int i = 0; i < _detectionMinutes.Count; ++i)
+                for (int i = Mathf.Max(0, (int)((_scroll - top) / 93)); i < _detectionMinutes.Count && top + i * 93 < _scroll + _bodyHeight; ++i)
                 {
                     float y = top + i * 93;
                     if (Visible(y, 93)) DrawDetectionMinute(_detectionMinutes[i], y);
                 }
                 return top + _detectionMinutes.Count * 93;
             }
-            for (int i = 0; i < _detectionVisible.Count; ++i)
+            for (int i = Mathf.Max(0, (int)((_scroll - top) / 62)); i < _detectionVisible.Count && top + i * 62 < _scroll + _bodyHeight; ++i)
             {
                 float y = top + i * 62;
                 if (Visible(y, 62)) DrawDetectionEntry(_detectionVisible[i], y);

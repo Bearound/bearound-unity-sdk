@@ -40,7 +40,7 @@ namespace BearoundProof
 #endif
             if (_wakeEnd > _wakeStart && _wakeStart > 0)
                 Log($"event=native_wake durationMs={_wakeEnd - _wakeStart}");
-            Application.targetFrameRate = 30;
+            ConfigureDrawing();
             Screen.orientation = ScreenOrientation.Portrait;
         }
 
@@ -250,6 +250,7 @@ namespace BearoundProof
 
         void OnApplicationPause(bool paused)
         {
+            StopGesture();
             TrackPause(paused);
             if (paused)
             {

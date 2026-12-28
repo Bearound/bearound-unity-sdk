@@ -13,7 +13,7 @@ namespace BearoundProof
         static readonly int[] Capacities = { 50, 100, 200, 500 };
         static readonly string[] Orders = { "Proximidade", "ID" };
         int _draftPrecision, _draftLimit;
-        float _previousScroll;
+        float _previousScroll, _previousMax;
         int _returnTab;
         Color Selection => _dark ? Rgb(0x494263) : Rgb(0xE8DEF8);
         Color Orange => _dark ? Rgb(0xFFBF63) : Rgb(0xA45300);
@@ -94,7 +94,13 @@ namespace BearoundProof
 
         void SelectTab(int tab)
         {
-            if (tab >= 2) { _previousScroll = _scroll; _returnTab = _tab; }
+            StopGesture();
+            if (tab >= 2)
+            {
+                _previousScroll = _scroll;
+                _previousMax = _motion.Max;
+                _returnTab = _tab;
+            }
             _scroll = 0;
             _menu = 0;
             _tab = tab;
@@ -103,6 +109,7 @@ namespace BearoundProof
         void DismissSheet()
         {
             SelectTab(_returnTab);
+            _motion.Max = _previousMax;
             _scroll = _previousScroll;
         }
 
@@ -299,7 +306,7 @@ namespace BearoundProof
 
         float DrawBeacons(float y)
         {
-            if (Time.unscaledTime >= _nextRefresh || _latest.Count == 0 && _sorted.Count != 0)
+            if ((!Scrolling && Time.unscaledTime >= _nextRefresh) || (_latest.Count == 0 && _sorted.Count != 0))
             {
                 _nextRefresh = Time.unscaledTime + .25f;
                 _sorted.Clear();
