@@ -4,12 +4,25 @@
   "displayName": "BeAround SDK",
   "description": "BeAround beacon detection for Unity on Android and iOS, backed by the native BeAround SDKs.",
   "unity": "6000.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bearound/bearound-unity-sdk.git"
+  },
+  "files": [
+    "Runtime", "Runtime.meta", "Editor", "Editor.meta", "Tests", "Tests.meta",
+    "Documentation~", "package.json.meta", "README.md", "README.md.meta",
+    "CHANGELOG.md", "CHANGELOG.md.meta", "LICENSE.md", "LICENSE.md.meta",
+    "AI-AGENT-SETUP.md", "AI-AGENT-SETUP.md.meta"
+  ],
   "documentationUrl": "https://github.com/Bearound/bearound-unity-sdk",
   "keywords": ["beacon", "ble", "proximity", "bearound"],
   "dependencies": {
     "com.unity.external-dependency-manager": "2.2.0"
   },
   "author": {
-    "name": "BeAround"
+    "name": "BeAround",
+    "email": "admin@bearound.io",
+    "url": "https://bearound.io"
   }
 }
