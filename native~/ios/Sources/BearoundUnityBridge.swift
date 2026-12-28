@@ -423,8 +423,8 @@ public final class BearoundUnityBridge: NSObject, BeAroundSDKDelegate {
     sdk.delegate = BearoundUnityBridge.shared
     logLaunchStep("sdk_delegate_set")
 
-    // Also installs the SDK's push handling this early, so a push that cold-launches the
-    // app is not missed.
+    // Automatic push handling also requires the host to opt into the SDK's
+    // app delegate proxy. The default Unity export disables that proxy.
     sdk.registerBackgroundTasks()
     logLaunchStep("sdk_background_tasks_armed")
 
