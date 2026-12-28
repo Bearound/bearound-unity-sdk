@@ -45,10 +45,12 @@ The business token associates uploads with your BeAround business. Obtain a test
 
 ## Installation
 
-In **Window → Package Manager**, choose **Add package from git URL** and paste the following URL. Git must have access to the repository.
+Install `io.bearound.sdk` through [Unity Package Manager](https://docs.unity3d.com/6000.3/Documentation/Manual/upm-git.html). The Git URL pins the SDK to a tested commit. No npm or CocoaPods setup is required for the Unity package.
+
+In **Window → Package Manager**, choose **Add package from git URL** and paste this URL.
 
 ```text
-https://github.com/Bearound/bearound-unity-sdk.git#86479c66b2b316199d5de1cf02c9382fdf81c08d
+https://github.com/Bearound/bearound-unity-sdk.git#e51da5dfe1dc0f301e98b9a02bd827e3ac2a0d33
 ```
 
 | Target | Native SDK | Project setup |
