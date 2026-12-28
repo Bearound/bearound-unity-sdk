@@ -28,6 +28,8 @@ namespace BearoundSDK.Internal
         static string s_failMessage;
         static GameObject s_dispatcherObject;
 
+        internal static string NativeSdkVersion { get; private set; }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
@@ -45,6 +47,7 @@ namespace BearoundSDK.Internal
             s_failCode = null;
             s_failMessage = null;
             s_dispatcherObject = null;
+            NativeSdkVersion = null;
             Bearound.ClearEvents();
 #if UNITY_ANDROID && !UNITY_EDITOR
             AndroidPermissions.Abort();
@@ -159,7 +162,7 @@ namespace BearoundSDK.Internal
             }
         }
 
-        static void HandleEvent(BridgeMessage m)
+        internal static void HandleEvent(BridgeMessage m)
         {
             switch (m.Name)
             {
@@ -168,6 +171,31 @@ namespace BearoundSDK.Internal
                     break;
                 case "error":
                     Bearound.RaiseError(new BearoundError(MiniJson.GetString(ParseObject(m.Json), "message")));
+                    break;
+                case "syncLifecycle":
+                    var sync = ParseObject(m.Json);
+                    switch (MiniJson.GetString(sync, "type"))
+                    {
+                        case "started":
+                            Bearound.RaiseSyncStarted((int)MiniJson.GetLong(sync, "beaconCount"));
+                            break;
+                        case "completed":
+                            Bearound.RaiseSyncCompleted((int)MiniJson.GetLong(sync, "beaconCount"), MiniJson.GetBool(sync, "success"));
+                            break;
+                    }
+                    break;
+                case "activeScan":
+                    Bearound.RaiseActiveScan(MiniJson.GetBool(ParseObject(m.Json), "isActive"));
+                    break;
+                case "backgroundDetection":
+                    Bearound.RaiseBackgroundDetection((int)MiniJson.GetLong(ParseObject(m.Json), "beaconCount"));
+                    break;
+                case "beaconRegion":
+                    switch (MiniJson.GetString(ParseObject(m.Json), "type"))
+                    {
+                        case "enter": Bearound.RaiseBeaconRegion(true); break;
+                        case "exit": Bearound.RaiseBeaconRegion(false); break;
+                    }
                     break;
                 case "beacons":
                     var payload = ParseObject(m.Json);
@@ -236,15 +264,7 @@ namespace BearoundSDK.Internal
             try
             {
                 var result = await Send("handshake", new Dictionary<string, object> { { "protocolVersion", (long)ProtocolVersion } }, true);
-                long version = MiniJson.GetLong(result, "protocolVersion");
-                if (version != ProtocolVersion)
-                {
-                    FailSession("PROTOCOL_MISMATCH", "Bridge protocol version " + version + " does not match " + ProtocolVersion + ".");
-                    return;
-                }
-                Debug.Log(Tag + " handshake ok platform=" + MiniJson.GetString(result, "platform") +
-                          " bridge=" + MiniJson.GetString(result, "bridgeVersion") +
-                          " nativeSdk=" + MiniJson.GetString(result, "nativeSdkVersion"));
+                HandleHandshake(result);
             }
             catch (BearoundException e)
             {
@@ -256,6 +276,20 @@ namespace BearoundSDK.Internal
             {
                 Debug.LogException(e);
             }
+        }
+
+        internal static void HandleHandshake(IDictionary<string, object> result)
+        {
+            long version = MiniJson.GetLong(result, "protocolVersion");
+            if (version != ProtocolVersion)
+            {
+                FailSession("PROTOCOL_MISMATCH", "Bridge protocol version " + version + " does not match " + ProtocolVersion + ".");
+                return;
+            }
+            NativeSdkVersion = MiniJson.GetString(result, "nativeSdkVersion");
+            Debug.Log(Tag + " handshake ok platform=" + MiniJson.GetString(result, "platform") +
+                      " bridge=" + MiniJson.GetString(result, "bridgeVersion") +
+                      " nativeSdk=" + MiniJson.GetString(result, "nativeSdkVersion"));
         }
 
         static void FailSession(string code, string message)

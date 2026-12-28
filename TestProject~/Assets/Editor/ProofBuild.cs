@@ -44,7 +44,7 @@ namespace BearoundProof.Editor
             ConfigurePlugin(PackageRoot + "iOS/BearoundUnityBridge.xcframework", BuildTarget.iOS, true);
             ConfigurePlugin(PackageRoot + "iOS/BearoundUnityNative.mm", BuildTarget.iOS, false);
             ConfigurePlugin("Assets/Plugins/iOS/ProofNative.mm", BuildTarget.iOS, false, "CoreLocation;BackgroundTasks");
-
+            ConfigurePlugin("Assets/Plugins/iOS/ProofQueue.swift", BuildTarget.iOS, false, "UIKit");
             AssetDatabase.SaveAssets();
             Debug.Log($"{Tag} Prepare done. androidMinSdk={minSdk} iosTarget=15.0 appId={AppId}");
         }
@@ -54,19 +54,7 @@ namespace BearoundProof.Editor
             Prepare();
             EnsureGradleTemplates();
             ResolveAndroidDependencies();
-            // This scene creates all behaviours at runtime. With no token asset in Resources,
-            // Unity strips MonoScript (class 115) and the default GUI skin fails every frame.
-            // Keep managed stripping and R8 enabled. Scope the engine setting to this test APK.
-            bool stripEngineCode = PlayerSettings.stripEngineCode;
-            try
-            {
-                PlayerSettings.stripEngineCode = false;
-                return Build(BuildTarget.Android, "Builds/android/proof.apk");
-            }
-            finally
-            {
-                PlayerSettings.stripEngineCode = stripEngineCode;
-            }
+            return Build(BuildTarget.Android, "Builds/android/proof.apk");
         });
 
         public static void BuildIosSimulator() => Run(() =>
@@ -88,9 +76,14 @@ namespace BearoundProof.Editor
 
         static void Run(Func<BuildReport> build)
         {
+            // The empty proof scene creates every behaviour at runtime. Engine stripping can
+            // remove MonoScript (class 115) and break IMGUI on both platforms. Keep managed
+            // stripping and Android R8 enabled, and restore the setting after the test build.
+            bool stripEngineCode = PlayerSettings.stripEngineCode;
             int exitCode = 1;
             try
             {
+                PlayerSettings.stripEngineCode = false;
                 var report = build();
                 var s = report.summary;
                 Debug.Log($"{Tag} result={s.result} platform={s.platform} output={s.outputPath} sizeBytes={s.totalSize} " +
@@ -100,6 +93,10 @@ namespace BearoundProof.Editor
             catch (Exception e)
             {
                 Debug.LogError($"{Tag} build failed: {e}");
+            }
+            finally
+            {
+                PlayerSettings.stripEngineCode = stripEngineCode;
             }
             if (Application.isBatchMode) EditorApplication.Exit(exitCode);
         }

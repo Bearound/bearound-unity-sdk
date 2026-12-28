@@ -1,113 +1,154 @@
 # BeAround SDK for Unity
 
-Beacon detection for Unity on Android and iOS, backed by the native BeAround SDKs. The C# API runs on the main thread and returns `Task`s that can be awaited from any MonoBehaviour.
+Detect nearby BeAround beacons in a Unity app on Android or iOS. Subscribe to C# events for sightings and scan state. The native SDK handles Bluetooth, location when available, offline storage and uploads.
 
-The [Android SDK](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1) is resolved through Gradle. The [iOS SDK](https://github.com/Bearound/bearound-ios-sdk/tree/v3.18.0) ships as an XCFramework. These SDKs handle Bluetooth, device location and uploads. Both report `sdk.technology = "unity"`. Check the player log for `[BearoundUnity] handshake ok` and the loaded native version.
-
-## Requirements
-
-- Unity 6000.3 LTS or newer
-- Android (arm64) or iOS 15.0 or newer
-- `com.unity.external-dependency-manager` 2.2.0 (installed automatically as a package dependency)
+[Install](#install) · [First scan](#first-scan) · [Permissions](#permissions) · [Background behavior](#background-behavior) · [Test on a device](Documentation~/device-testing.md) · [Changelog](CHANGELOG.md)
 
 ## Install
 
-In the Package Manager choose **Add package from git URL** and enter:
+Use Unity 6000.3 LTS or later with the target platform's build support. For a live test, have a business token, a compatible beacon and a physical device ready.
 
-```
+In **Window → Package Manager**, choose **Add package from git URL** and paste the following URL. Git must have access to the repository.
+
+```text
 https://github.com/Bearound/bearound-unity-sdk.git
 ```
 
-On Android, enable the custom Gradle templates (`mainTemplate.gradle`, `settingsTemplate.gradle`, `gradleTemplate.properties`) in **Player Settings > Publishing Settings**. The External Dependency Manager adds the native SDK to the Gradle build. On iOS the package updates `Info.plist` and embeds the native frameworks when you build.
+| Target | Native SDK | Project setup |
+| --- | --- | --- |
+| Android ARM64 | [3.18.1](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1) | In **Player Settings → Publishing Settings**, enable the custom main Gradle template, settings Gradle template and Gradle properties template. Unity installs External Dependency Manager 2.2.0, which resolves the SDK from JitPack. |
+| iOS 15+ | [3.18.0](https://github.com/Bearound/bearound-ios-sdk/tree/v3.18.0) | Export to Xcode. The package adds the two XCFrameworks, background modes and missing usage descriptions. Review the descriptions for your app, sign and run on a device. |
 
-## Quick start
+**Trying the SDK before adding it to a game?** The [BeAroundScan test player](Documentation~/device-testing.md) is a standalone Unity project in this repository. It uses the same native bridges as your app.
+
+## First scan
+
+Save the script below as `BeaconExample.cs`, attach it to one active GameObject and set **Business Token** in the Inspector using your test configuration. Keep credentials out of version control. This example requests foreground permissions on first launch. In your app, call the permission helper when the user enables the feature.
 
 ```csharp
 using System.Collections.Generic;
 using BearoundSDK;
 using UnityEngine;
 
-public class BeaconExample : MonoBehaviour
+public sealed class BeaconExample : MonoBehaviour
 {
+    [SerializeField] private string businessToken = "";
+
     void OnEnable()
     {
-        Bearound.OnError += ReportError;
-        Bearound.OnBeaconsUpdated += ReportBeacons;
+        Bearound.OnBeaconsUpdated += OnBeacons;
+        Bearound.OnError += OnError;
     }
 
     void OnDisable()
     {
-        Bearound.OnError -= ReportError;
-        Bearound.OnBeaconsUpdated -= ReportBeacons;
+        Bearound.OnBeaconsUpdated -= OnBeacons;
+        Bearound.OnError -= OnError;
     }
-
-    void ReportError(BearoundError error) => Debug.LogWarning(error.Message);
-    void ReportBeacons(IReadOnlyList<BearoundBeacon> beacons) => Debug.Log($"beacons={beacons.Count}");
 
     async void Start()
     {
         if (!Bearound.IsSupported) return;
+        if (string.IsNullOrWhiteSpace(businessToken))
+        {
+            Debug.LogWarning("Set a BeAround business token before scanning.");
+            return;
+        }
 
         try
         {
-            await Bearound.Configure(new BearoundConfig { BusinessToken = "YOUR_BUSINESS_TOKEN" });
+            await Bearound.Configure(new BearoundConfig
+            {
+                BusinessToken = businessToken,
+                ScanPrecision = BearoundScanPrecision.High
+            });
+
             var permissions = await Bearound.RequestForegroundPermissions();
-            if (this != null && isActiveAndEnabled && permissions.CanScan)
-                await Bearound.StartScanning();
+            if (this == null || !isActiveAndEnabled) return;
+            if (!permissions.CanScan)
+            {
+                Debug.LogWarning("Review scan permissions in the system settings.");
+                return;
+            }
+
+            await Bearound.StartScanning();
+            Debug.Log($"Scanning = {await Bearound.IsScanning()}");
         }
         catch (BearoundException error)
         {
             Debug.LogWarning($"{error.Code} {error.Message}");
         }
     }
+
+    void OnBeacons(IReadOnlyList<BearoundBeacon> beacons)
+    {
+        foreach (var beacon in beacons)
+            Debug.Log($"Beacon {beacon.Major}.{beacon.Minor}  {beacon.Rssi} dBm");
+    }
+
+    void OnError(BearoundError error) => Debug.LogWarning(error.Message);
 }
 ```
 
-Events and task continuations run on the Unity main thread. While the player is paused, the dispatcher retains the newest 256 events. Responses to pending calls stay in order.
+Call the API on Unity's main thread. The SDK can keep scanning across scenes. Unsubscribing removes a listener. Call `await Bearound.StopScanning()` when the user disables the feature.
 
-Completion of `StartScanning()` means the native SDK accepted the command. Check `IsScanning()` for the current state, `OnError` for asynchronous failures and `OnBeaconsUpdated` for actual sightings.
+## Verify the integration
+
+| What to check | Evidence | If it is missing |
+| --- | --- | --- |
+| Native bridge loaded | Player log contains `[BearoundUnity] handshake ok` with the platform and native version | Check Android dependency resolution or iOS framework embedding. The Editor uses a stub. |
+| Scan started | `IsScanning()` returns true or `OnScanningStateChanged` reports true | Check `CanScan`, the Bluetooth radio and `OnError`. Awaiting `StartScanning()` confirms the command was accepted. |
+| Beacon detected | `OnBeaconsUpdated` delivers a nonempty list | Put a known BeAround beacon in range and check its major and minor. |
+| Data sent | The native SDK reports a successful sync for a nonempty batch | Check the test token, connectivity and **Retry Queue**. Verify the observation in your receiving system if you need end-to-end confirmation. |
 
 ## Permissions
 
-`Bearound.RequestForegroundPermissions()` requests foreground permissions for scanning and related features. The returned `CanScan` describes permission eligibility. The radio also needs to be on and a supported beacon must be in range.
+Use `await Bearound.CheckPermissions()` to read the current state without a dialog, including after a return from Settings. Use `await Bearound.RequestForegroundPermissions()` to request missing foreground permissions.
 
-**Android.** A single request shows the system dialogs for **Nearby devices**, **Location** and **Notifications**. The request covers what is still missing (precise location is asked together with approximate location), and the call returns right away when everything is already granted. On Android 11 and newer, a permission the person declined twice is no longer shown by the system, and the app's settings are where the person changes it. `Location` is `true` with either precise or approximate location. The Notifications dialog is part of the request on Android 13 and newer, in apps that target API 33 or newer.
+| Platform | What makes `CanScan` true |
+| --- | --- |
+| Android 12+ | Nearby devices permission for Bluetooth scanning |
+| Android 10 and 11 | Precise location |
+| Older supported Android versions | Precise or approximate location |
+| iOS | Bluetooth access is allowed or undecided, or Location Services are enabled and the app has precise location access |
 
-- Android 12 and newer: `CanScan` follows the Nearby devices permission (`Bluetooth`).
-- Android 10 and 11: `CanScan` follows precise location.
-- Android 9 and older: `CanScan` follows `Location`.
+On Android, the helper can request Nearby devices, Location and Notifications according to the OS and target SDK. Notifications are optional for scanning. When the OS stops showing a denied permission dialog, the user can change it in app settings.
 
-**iOS.** The call requests When In Use if location is undecided. Allow Once can expire between sessions. Bluetooth authorization can appear separately when the native SDK initializes at launch. `CanScan` is true if Bluetooth is allowed or undecided, or if Location Services are enabled and the app has precise location access. `Notifications` reads the current setting and falls back to false after two seconds. The foreground helper does not request Always or notification authorization.
+On iOS, the helper asks for **When In Use** if location is undecided. Bluetooth may prompt separately during native initialization. The app owns any upgrade to **Always** and any notification request. **Allow Once** can expire between sessions.
 
-`Bearound.CheckPermissions()` reads the same state without showing a dialog, for example to decide whether to show your own explanation before asking.
+Concurrent callers share one permission request. After five minutes without an answer, or when iOS returns from background, the helper can return a snapshot. Check again after a decision. Outside a supported player, `Bearound.IsSupported` and the permission flags are false.
 
-```csharp
-var permissions = await Bearound.CheckPermissions();
-Debug.Log(permissions); // canScan=True bluetooth=True ...
-```
+### Location in an upload
 
-Good to know:
+`permissions.Location` means the OS granted access. A beacon upload includes coordinates only when the native collector has a usable position. Android ignores cached fixes older than ten minutes. iOS reads the location available from Core Location. A background upload may contain beacons without coordinates. Check the fix timestamp separately from the sighting time.
 
-- Calls to `RequestForegroundPermissions()` made while a request is on screen share that request and its result.
-- A request left unanswered returns the state at that moment after five minutes, and on iOS also when the app comes back from the background. Call `CheckPermissions()` to read the final answer.
-- In the Editor and on other platforms every flag is `false`. `Bearound.IsSupported` tells that case apart.
+`BearoundBeacon.Accuracy` estimates distance to the beacon in meters. It describes the beacon observation. The C# configuration exposes `BusinessToken` and `ScanPrecision`. Separate native collection switches for location, Wi-Fi and advertising identifiers use their native defaults.
 
-Call both methods from the Unity main thread.
+## Background behavior
 
-## Location and device checks
+- **App paused**. The native SDK may keep scanning and uploading while Unity is paused. The dispatcher retains up to 256 recent native events and preserves pending responses in order.
+- **App resumed**. Check permissions and scan state again. Callback receipt time can differ from `BearoundBeacon.TimestampMs`, the detection time in Unix milliseconds.
+- **Process terminated**. A supported OS event can start the native layer before Unity starts. Relaunch depends on the platform, permissions and termination reason. Test a system termination and a user dismissal separately.
+- **iOS background setup**. Region monitoring needs Always authorization and Precise Location. The Unity export disables the app delegate proxy by default. Integrate silent push separately if your app uses it.
 
-`permissions.Location` reports authorization. An ordinary beacon upload can include an optional `location` object when the native SDK has a usable cached position. Android ignores fixes older than ten minutes. iOS reads the position available from CoreLocation. Check the fix timestamp independently of the beacon timestamp. The C# beacon's `Accuracy` is estimated distance to the beacon.
+## BeAround Scan test player
 
-The C# configuration exposes `BusinessToken` and `ScanPrecision`. Native collection switches use their defaults. A host that needs separate opt-outs for coordinates, Wi-Fi or advertising identifiers cannot set them through this C# configuration.
+The Unity sample follows the [Android diagnostic app](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan).
 
-To verify an integration, use a physical device and a known beacon.
+<p align="center">
+  <img src="Documentation~/screenshots/ios-scan.png" width="30%" alt="iPhone showing permissions, active scan settings and a successful two-beacon sync">
+  <img src="Documentation~/screenshots/android-pending.png" width="30%" alt="Android test beacon with a new pending detection after the last successful sync">
+  <img src="Documentation~/screenshots/ios-log.png" width="30%" alt="iPhone log grouped by minute showing foreground, background, terminated and unclassified observations">
+</p>
 
-1. Build the proof app with `TestProject~/build.sh android` or `TestProject~/build.sh ios-device`. For a live sync test, supply your test business token in the ignored file `TestProject~/Assets/Resources/bearound-proof-token.txt`. Keep credentials and test builds private.
-2. Compare `before_request` and `after_request` with the system settings. On Android 12 or newer, check that denying Nearby devices prevents the proof app from starting a scan.
-3. Allow Bluetooth and test with Location denied, then with Location allowed. Check for beacon callbacks and inspect new uploads separately. The proof app leaves Unity's location service off so it cannot populate the cache itself.
-4. Return from Settings and check the refreshed permissions. On iOS, the proof app offers a separate native Always request for background testing. The Unity package only requests foreground location.
-5. Background and reopen the app. Compare native activity with callbacks after resume. The default iOS export disables the app delegate proxy. Integrate push separately if your app needs silent notifications.
+A successful sync and a **Pending** beacon can appear together. Compare the latest detection time (**Det.**) with the last sync for that beacon (**Sync**). A newer observation can already be waiting for the next upload.
 
-## License
+| Screen | What to look for |
+| --- | --- |
+| **Beacons** | Check location and Bluetooth permissions, scan mode, last sync count and result, and geofence events. Scroll to pin a beacon and compare **Pending** and **Synced**. |
+| **Log** | Inspect sightings individually or by minute. Filter by **FG**, **BG**, **Terminated**, iBeacon or Service UUID. The app uses detection timestamps, so queued events can keep their original state after resume. |
+| **Configurações do SDK** | Review the native version, change scan precision or inspect the native retry queue. |
 
-See `LICENSE.md`.
+**Terminated** identifies a recorded native detection after a background process start and before the first app screen appeared. The OS has to grant execution for that to happen. A question mark means the log lacks enough evidence to assign a state.
+
+[Build and run the test player](Documentation~/device-testing.md) · [Bridge protocol](Documentation~/protocol.md) · [License](LICENSE.md)
