@@ -18,6 +18,8 @@ namespace BearoundSDK
         internal static event Action<int> OnBackgroundDetection;
         internal static event Action<bool> OnBeaconRegionChanged;
         internal static event Action<bool> OnActiveScanChanged;
+        internal static event Action<bool> OnBluetoothZoneChanged;
+        internal static event Action<(bool Active, long NextScanMs)> OnBluetoothModeChanged;
 
         internal static string NativeSdkVersion => BearoundRuntime.NativeSdkVersion;
 
@@ -90,6 +92,9 @@ namespace BearoundSDK
         internal static void RaiseBeaconRegion(bool value) => Raise(OnBeaconRegionChanged, value);
         internal static void RaiseActiveScan(bool value) => Raise(OnActiveScanChanged, value);
 
+        internal static void RaiseBluetoothZone(bool entered) => Raise(OnBluetoothZoneChanged, entered);
+        internal static void RaiseBluetoothMode(bool active, long nextScanMs) => Raise(OnBluetoothModeChanged, (active, nextScanMs));
+
         internal static void ClearEvents()
         {
             OnScanningStateChanged = null;
@@ -100,6 +105,8 @@ namespace BearoundSDK
             OnBackgroundDetection = null;
             OnBeaconRegionChanged = null;
             OnActiveScanChanged = null;
+            OnBluetoothZoneChanged = null;
+            OnBluetoothModeChanged = null;
         }
 
         // A throwing handler must not stop the other handlers or the drain loop.

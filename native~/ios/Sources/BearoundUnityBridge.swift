@@ -497,6 +497,21 @@ public final class BearoundUnityBridge: NSObject, BeAroundSDKDelegate {
     emit("beaconRegion", ["type": "exit"])
   }
 
+  public func didEnterBluetoothZone() {
+    emit("bluetoothZone", ["type": "enter"])
+  }
+
+  public func didExitBluetoothZone() {
+    emit("bluetoothZone", ["type": "exit"])
+  }
+
+  public func didChangeBluetoothScanMode(_ mode: BluetoothScanMode, nextIdleScanAt: Date?) {
+    emit("bluetoothMode", [
+      "isActive": mode == .active,
+      "nextScanMs": nextIdleScanAt.map { Int64($0.timeIntervalSince1970 * 1000) } ?? 0,
+    ])
+  }
+
   public func didChangeActiveScanState(isActive: Bool) {
     emit("activeScan", ["isActive": isActive])
   }

@@ -14,6 +14,7 @@ namespace BearoundProof
         static readonly string[] Orders = { "Proximidade", "ID" };
         int _draftPrecision, _draftLimit;
         float _previousScroll;
+        int _returnTab;
         Color Selection => _dark ? Rgb(0x494263) : Rgb(0xE8DEF8);
         Color Orange => _dark ? Rgb(0xFFBF63) : Rgb(0xA45300);
         static readonly string[] Descriptions = {
@@ -33,13 +34,13 @@ namespace BearoundProof
         int[] _sizes;
         bool _dark;
         float _nextRefresh;
-        Color Primary => _dark ? Rgb(0xADC6FF) : Rgb(0x0066CC);
-        Color Background => _dark ? Rgb(0x1A1C1E) : Rgb(0xFDFCFF);
-        Color Panel => _dark ? Rgb(0x2F3137) : Rgb(0xEEEEF5);
+        Color Primary => _dark ? Rgb(0x55ACFF) : Rgb(0x0066CC);
+        Color Background => _dark ? Rgb(0x000000) : Rgb(0xFDFCFF);
+        Color Panel => _dark ? Rgb(0x1C1C1E) : Rgb(0xEEEEF5);
         Color Controls => _dark ? Rgb(0x37343D) : Rgb(0xE7E1EA);
-        Color Ink => _dark ? Rgb(0xE2E2E6) : Rgb(0x1A1C1E);
+        Color Ink => _dark ? Rgb(0xF8F8FA) : Rgb(0x000000);
         Color Muted => _dark ? Rgb(0xC5C6D0) : Rgb(0x44464F);
-        Color Green => _dark ? Rgb(0x80D88A) : Rgb(0x218737);
+        Color Green => _dark ? Rgb(0x32D74B) : Rgb(0x218737);
         Color Red => _dark ? Rgb(0xFFB4AB) : Rgb(0xBA1A1A);
         Color Divider => _dark ? Rgb(0x595A62) : Rgb(0xCAC6D0);
         static Color Rgb(int hex) => new Color32((byte)(hex >> 16), (byte)(hex >> 8), (byte)hex, 255);
@@ -58,7 +59,8 @@ namespace BearoundProof
 #elif UNITY_ANDROID && !UNITY_EDITOR
             _dark = AndroidProof.IsDarkMode();
             _location = AndroidProof.LocationLabel();
-            _insideRegion = AndroidProof.InBeaconRegion();
+            var region = AndroidProof.InBeaconRegion();
+            if (region.HasValue) _eyes.Bluetooth.Inside = region;
             _bluetoothEnabled = AndroidProof.BluetoothEnabled();
 #endif
         }
@@ -92,7 +94,7 @@ namespace BearoundProof
 
         void SelectTab(int tab)
         {
-            if (tab >= 2) _previousScroll = _scroll;
+            if (tab >= 2) { _previousScroll = _scroll; _returnTab = _tab; }
             _scroll = 0;
             _menu = 0;
             _tab = tab;
@@ -100,7 +102,7 @@ namespace BearoundProof
 
         void DismissSheet()
         {
-            SelectTab(0);
+            SelectTab(_returnTab);
             _scroll = _previousScroll;
         }
 
@@ -108,11 +110,11 @@ namespace BearoundProof
         {
             if (_tab >= 2)
             {
-                float edge = Mathf.Min(160, _height * .18f);
+                float edge = _tab == 3 ? 0 : Mathf.Min(160, _height * .18f);
                 Box(-_left / _scale, -_top / _scale, Screen.width / _scale, Screen.height / _scale, Rgb(0x868692));
-                Box(0, edge, 390, _height + 40, _dark ? Rgb(0x24242C) : Rgb(0xF7F2FA), 24);
+                Box(0, edge, 390, _height + 40, _tab == 3 ? Background : Panel, 24);
                 Box(179, edge + 12, 32, 4, Muted, 2);
-                Text(24, edge + 52, 270, _tab == 2 ? "Configurações" : _tab == 3 ? "Eventos recentes" : "Fila de Retry", 22, Ink, true);
+                Text(24, edge + 52, 270, _tab == 2 ? "Configurações" : _tab == 3 ? "Dois Olhos" : "Fila de Retry", 22, Ink, true);
                 Text(298, edge + 52, 68, "Fechar", 14, Primary, true, TextAnchor.MiddleRight);
                 if (Tap(290, edge + 28, 92, 47) || Tap(0, 0, 390, edge))
                 {
@@ -120,36 +122,47 @@ namespace BearoundProof
                     return;
                 }
                 BeginBody(edge + 84, _height - edge - 92);
-                var size = _tab == 2 ? DrawSettings() : _tab == 3 ? DrawEvents() : DrawQueue();
+                var size = _tab == 2 ? DrawSettings() : _tab == 3 ? DrawEyesDetail() : DrawQueue();
                 EndBody(size);
                 return;
             }
 
-            Text(16, 33, 275, "BeAround Scan", 21, Ink);
-            if (_tab == 0 && Tap(286, 7, 98, 52)) OpenSettings();
-            if (_tab == 0) Text(287, 33, 87, "Ajustes", 13, Primary, false, TextAnchor.MiddleRight);
-            float nav = _height - 78;
-            Box(-_left / _scale, nav, Screen.width / _scale, Screen.height / _scale - nav,
-                _dark ? Rgb(0x26232B) : Rgb(0xF3EDF7));
-            for (int i = 0; i < 2; i++)
+            float nav = _height - 64;
+            Box(-_left / _scale, nav, Screen.width / _scale, Screen.height / _scale - nav, Panel);
+            Box(0, nav, 390, 1, Divider);
+            for (int i = 0; i < 3; i++)
             {
-                int x = 97 + 195 * i;
-                if (_tab == i) Box(x - 28, nav + 10, 56, 32, Selection, 16);
-                if (i == 0) SensorIcon(x, nav + 26);
+                int x = 65 + 130 * i;
+                int destination = i == 0 ? 0 : i == 1 ? 4 : 1;
+                var color = _tab == destination ? Primary : Muted;
+                if (i == 0) SensorIcon(x, nav + 22);
+                else if (i == 1)
+                {
+                    Box(x - 9, nav + 13, 18, 18, color, 9);
+                    Box(x - 7, nav + 15, 14, 14, Panel, 7);
+                    Stroke(x, nav + 17, x, nav + 22, 2, color);
+                    Stroke(x, nav + 22, x + 4, nav + 25, 2, color);
+                }
                 else
                 {
-                    Box(x - 9, nav + 17, 18, 18, Muted, 2);
-                    Box(x - 7, nav + 19, 14, 14, _tab == i ? Selection : Background);
+                    Box(x - 9, nav + 13, 18, 18, color, 2);
+                    Box(x - 7, nav + 15, 14, 14, Panel, 2);
                     for (int j = 0; j < 3; j++)
                     {
-                        Box(x - 5, nav + 21 + 4 * j, 2, 2, Muted);
-                        Box(x - 1, nav + 21 + 4 * j, 6, 2, Muted);
+                        Box(x - 5, nav + 17 + 4 * j, 2, 2, color);
+                        Box(x - 1, nav + 17 + 4 * j, 6, 2, color);
                     }
                 }
-                Text(x - 75, nav + 54, 150, i == 0 ? "Beacons" : "Log", 12, Muted, true, TextAnchor.MiddleCenter);
-                if (Tap(i * 195, nav, 195, 76)) SelectTab(i);
+                Text(x - 65, nav + 46, 130, i == 0 ? "Beacons" : i == 1 ? "Retry Queue" : "Log", 11, color, true, TextAnchor.MiddleCenter);
+                if (Tap(i * 130, nav, 130, 64))
+                {
+                    if (destination == 4) ReadQueue();
+                    SelectTab(destination);
+                }
             }
-            BeginBody(77, nav - 92);
+            if (_tab == 1) Center(31, "Log de detecções", 20, Ink, true);
+            float start = _tab == 0 ? 0 : 62;
+            BeginBody(start, nav - start - 4);
             float length = _tab == 0 ? DrawScan() : DrawDetectionLog();
             EndBody(length);
         }
@@ -166,43 +179,8 @@ namespace BearoundProof
         {
             var p = _permissions;
             bool denied = p != null && !p.CanScan;
-            int h = denied ? 219 : 175;
-            Box(16, 0, 358, h, Panel, 13);
-            Text(32, 26, 275, "Permissões", 16, Ink, true);
-            bool background = _location == "Sempre";
-            PermissionIcon(41, 55, 0, Access(p?.Location));
-            PermissionIcon(41, 87, 0, Access(p == null ? (bool?)null : background));
-            PermissionIcon(41, 119, 1, Access(p?.Bluetooth));
-            PermissionIcon(41, 146, 2, Access(p?.Notifications));
-            Row(55, "Localização", _location, Access(p?.Location), 25);
-            Row(87, "Loc. background", p == null ? "Verificando" : background ? "Concedida" : "Sem acesso", p == null ? Muted : background ? Green : Red, 25);
-            Row(119, "Bluetooth", p == null ? "Verificando" : !p.Bluetooth ? "Sem acesso" :
-                _bluetoothEnabled == null ? "Permitido" : _bluetoothEnabled.Value ? "Ligado" : "Desligado",
-                _bluetoothEnabled == false ? Red : Access(p?.Bluetooth), 25);
-            Row(146, "Notificações", p == null ? "Verificando" : p.Notifications ? "Autorizadas" : "Sem acesso", Access(p?.Notifications), 25);
-            if (denied && ActionButton(165, "Solicitar permissões", Primary)) _ = Step("permissions", RequestPermissions);
-
-            float y = h + 16;
-            if (_scanning)
-            {
-                var precision = _config.ScanPrecision.Value;
-                bool periodic = Application.platform == RuntimePlatform.Android && precision != BearoundScanPrecision.High;
-                Box(16, y, 358, 159, Panel, 13);
-                Text(32, y + 26, 290, "Informações do Scan", 16, Ink, true);
-                Row(y + 55, "Modo", periodic ? "Periódico" : "Contínuo", Ink);
-                Row(y + 82, "Precisão", Precisions[(int)precision], Ink);
-                Row(y + 109, "Sync", precision == BearoundScanPrecision.High ? "15s" : "60s", Ink);
-                Row(y + 136, "Escuta", periodic ? "Máxima em uso" : "Contínua (máxima)", Ink);
-                y += 175;
-                Box(16, y, 358, 133, Panel, 13);
-                Text(32, y + 26, 300, "Informações do Sync", 16, Ink, true);
-                Row(y + 55, "Último sync", _lastSync, Ink);
-                Row(y + 82, "Beacons sync", _lastSuccess.HasValue ? _lastSyncCount.ToString() : "---", Ink);
-                Row(y + 109, "Resposta ingest", _lastSuccess == true ? "Sucesso" : _lastSuccess == false ? "Falha" : "Aguardando",
-                    _lastSuccess == null ? Muted : _lastSuccess.Value ? Green : Red);
-                y += 151;
-                y = DrawRegion(y);
-            }
+            float y = DrawOverview(p, denied);
+            if (_scanning) y = DrawEyeCards(y, false);
 
             if (ActionButton(y, _scanning ? "Parar Scan" : "Iniciar Scan", _scanning ? Red : Primary, _scanning || !denied))
             {
@@ -229,24 +207,6 @@ namespace BearoundProof
                 y += 35;
             }
             return DrawBeacons(y);
-        }
-
-        float DrawRegion(float y)
-        {
-            int height = 106 + (_entered != null ? 24 : 0) + (_exited != null ? 24 : 0);
-            Box(32, y, 326, height, _dark ? Rgb(0x44464F) : Rgb(0xE1E2EC), 12);
-            Text(44, y + 23, 214, "Debug Geofence", 15, Ink, true);
-            Text(251, y + 23, 95, "Eventos", 12, Primary, true, TextAnchor.MiddleRight);
-            if (Tap(235, y, 123, 44)) SelectTab(3);
-            Text(47, y + 55, 147, "Zona do beacon", 13, Muted);
-            Text(195, y + 55, 148, _insideRegion == null ? "Sem evento" : _insideRegion.Value ? "DENTRO" : "fora", 13,
-                _insideRegion == true ? Green : Muted, true, TextAnchor.MiddleRight);
-            Text(47, y + 82, 147, "Scan ativo", 13, Muted);
-            Text(195, y + 82, 148, _activeScan == null ? "Sem evento" : _activeScan.Value ? "ligado" : "desligado", 13,
-                _activeScan == true ? Green : Muted, true, TextAnchor.MiddleRight);
-            if (_entered != null) Text(48, y + 106, 290, "Entrou às  " + _entered, 12, Muted);
-            if (_exited != null) Text(48, y + height - 24, 290, "Saiu às  " + _exited, 12, Muted);
-            return y + height + 20;
         }
 
         float DrawSettings()
@@ -440,23 +400,23 @@ namespace BearoundProof
             return 70 + 72 * _sizes.Length;
         }
 
-        float DrawEvents()
+        float DrawEvents(float offset)
         {
-            Box(16, 0, 358, 172, Panel, 13);
-            Row(25, "Eventos de scan", _beaconEvents.ToString(), Ink);
-            Row(55, "Syncs concluídos", _syncs.ToString(), Green);
-            Row(85, "Falhas de sync", _failures.ToString(), _failures > 0 ? Red : Ink);
-            Row(115, "Segundo plano", _backgroundEvents.ToString(), Primary);
-            Row(145, "Último sync", _lastSync, Ink);
-            Text(16, 203, 358, "Eventos da sessão", 16, Ink, true);
+            Box(16, offset, 358, 172, Panel, 13);
+            Row(offset + 25, "Eventos de scan", _beaconEvents.ToString(), Ink);
+            Row(offset + 55, "Syncs concluídos", _syncs.ToString(), Green);
+            Row(offset + 85, "Falhas de sync", _failures.ToString(), _failures > 0 ? Red : Ink);
+            Row(offset + 115, "Segundo plano", _backgroundEvents.ToString(), Primary);
+            Row(offset + 145, "Último sync", _lastSync, Ink);
+            Text(16, offset + 203, 358, "Eventos da sessão", 16, Ink, true);
             for (int i = 0; i < _events.Count; i++)
             {
-                int y = 246 + i * 43;
+                float y = offset + 246 + i * 43;
                 if (!Visible(y - 21, 43)) continue;
                 Text(16, y, 358, _events[i], 13, Ink);
                 Box(16, y + 21, 358, 1, Divider);
             }
-            return 234 + 43 * _events.Count;
+            return offset + 234 + 43 * _events.Count;
         }
     }
 }
