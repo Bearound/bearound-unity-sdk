@@ -43,6 +43,36 @@ namespace BearoundSDK
             return MiniJson.GetBool(await call, "isScanning");
         }
 
+        /// <summary>
+        /// Asks for the permissions beacon detection needs while the app is in use and returns the resulting
+        /// state. The task completes right away when there is nothing to ask, and otherwise when the person
+        /// answers. A request left unanswered completes with the state at that moment after five minutes, and on
+        /// iOS also when the app returns from the background. Calls made while a request is on screen share it.
+        /// </summary>
+        public static Task<BearoundPermissions> RequestForegroundPermissions()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            return AndroidPermissions.RequestForeground();
+#else
+            return ReadPermissions(BearoundRuntime.Call("requestForegroundPermissions", null));
+#endif
+        }
+
+        /// <summary>Reads the current permission state without showing any dialog.</summary>
+        public static Task<BearoundPermissions> CheckPermissions()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            return AndroidPermissions.Check();
+#else
+            return ReadPermissions(BearoundRuntime.Call("checkPermissions", null));
+#endif
+        }
+
+        static async Task<BearoundPermissions> ReadPermissions(Task<IDictionary<string, object>> call)
+        {
+            return BearoundPermissions.FromMap(await call);
+        }
+
         internal static void RaiseScanning(bool value) => Raise(OnScanningStateChanged, value);
         internal static void RaiseError(BearoundError value) => Raise(OnError, value);
         internal static void RaiseBeacons(IReadOnlyList<BearoundBeacon> value) => Raise(OnBeaconsUpdated, value);

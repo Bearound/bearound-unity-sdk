@@ -36,7 +36,7 @@ namespace BearoundProof.Editor
             var minSdk = Math.Max(25, (int)PlayerSettings.Android.minSdkVersion);
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)minSdk;
             PlayerSettings.iOS.targetOSVersionString = "15.0";
-            // The proof asks for location permission through UnityEngine.Input.location, and the player build requires this text.
+            // The native SDK requests When In Use authorization through the Unity bridge.
             PlayerSettings.iOS.locationUsageDescription = "Location is used to detect nearby beacons.";
 
             ConfigurePlugin(PackageRoot + "Android/bearound-unity-bridge.aar", BuildTarget.Android, false);
@@ -54,7 +54,19 @@ namespace BearoundProof.Editor
             Prepare();
             EnsureGradleTemplates();
             ResolveAndroidDependencies();
-            return Build(BuildTarget.Android, "Builds/android/proof.apk");
+            // This scene creates all behaviours at runtime. With no token asset in Resources,
+            // Unity strips MonoScript (class 115) and the default GUI skin fails every frame.
+            // Keep managed stripping and R8 enabled. Scope the engine setting to this test APK.
+            bool stripEngineCode = PlayerSettings.stripEngineCode;
+            try
+            {
+                PlayerSettings.stripEngineCode = false;
+                return Build(BuildTarget.Android, "Builds/android/proof.apk");
+            }
+            finally
+            {
+                PlayerSettings.stripEngineCode = stripEngineCode;
+            }
         });
 
         public static void BuildIosSimulator() => Run(() =>

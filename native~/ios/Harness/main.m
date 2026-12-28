@@ -27,11 +27,30 @@ static void RunHarness(void) {
   }];
   [bridge invokeWithSessionId:@"s1" requestId:@"r1" action:@"handshake" argsJson:@"{\"protocolVersion\":1}"];
   [bridge invokeWithSessionId:@"s1" requestId:@"r2" action:@"configure" argsJson:@"{\"businessToken\":\"unity-bridge-smoke\"}"];
-  [bridge invokeWithSessionId:@"s1" requestId:@"r3" action:@"startScanning" argsJson:@"{}"];
+  if (!getenv("HARNESS_SKIP_SCAN")) {
+    [bridge invokeWithSessionId:@"s1" requestId:@"r3" action:@"startScanning" argsJson:@"{}"];
+  }
   [bridge invokeWithSessionId:@"s1" requestId:@"r4" action:@"isScanning" argsJson:@"{}"];
   [bridge invokeWithSessionId:@"s1" requestId:@"r5" action:@"nope" argsJson:@"{}"];
   [bridge invokeWithSessionId:@"s1" requestId:@"r6" action:@"configure" argsJson:@"{}"];
   [bridge invokeWithSessionId:@"stale" requestId:@"r7" action:@"isScanning" argsJson:@"{}"];
+  // The permission actions run 2 s after launch. HARNESS_SKIP_SCAN=1 (as SIMCTL_CHILD_HARNESS_SKIP_SCAN
+  // on the host) leaves startScanning out, so any location alert comes from requestForegroundPermissions.
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+    if (getenv("HARNESS_STALE_PERMISSION")) {
+      // Only a request from a session that is not the connected one: it must neither raise a
+      // location request nor get a response.
+      [bridge invokeWithSessionId:@"stale" requestId:@"r12" action:@"requestForegroundPermissions" argsJson:@"{}"];
+      return;
+    }
+    [bridge invokeWithSessionId:@"s1" requestId:@"r8" action:@"checkPermissions" argsJson:@"{}"];
+    [bridge invokeWithSessionId:@"s1" requestId:@"r9" action:@"requestForegroundPermissions" argsJson:@"{}"];
+    // A second request while the first waits must share it, and other actions must keep answering.
+    [bridge invokeWithSessionId:@"s1" requestId:@"r10" action:@"requestForegroundPermissions" argsJson:@"{}"];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 4 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+      [bridge invokeWithSessionId:@"s1" requestId:@"r11" action:@"isScanning" argsJson:@"{}"];
+    });
+  });
 }
 
 @interface HarnessAppDelegate : UIResponder <UIApplicationDelegate>
