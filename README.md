@@ -48,7 +48,7 @@ The business token associates uploads with your BeAround business. Obtain a test
 In **Window → Package Manager**, choose **Add package from git URL** and paste the following URL. Git must have access to the repository.
 
 ```text
-https://github.com/Bearound/bearound-unity-sdk.git#d5082a5cc7c39f6048df20c923582675809bc643
+https://github.com/Bearound/bearound-unity-sdk.git#86479c66b2b316199d5de1cf02c9382fdf81c08d
 ```
 
 | Target | Native SDK | Project setup |
@@ -203,12 +203,13 @@ Callback history is bounded and may omit older sightings after a long pause. Com
 
 ### BeAroundScan test player
 
-The Unity sample follows the [Android diagnostic app](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan).
+The sample combines the [Android BeAroundScan dashboard](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan) with the [native iOS app’s Location and Bluetooth panels](https://github.com/Bearound/bearound-ios-sdk/tree/v3.18.0/BeAroundScan).
 
 <p align="center">
-  <img src="Documentation~/screenshots/ios-scan.png" width="30%" alt="iPhone showing permissions, active scan settings and a successful two-beacon sync">
-  <img src="Documentation~/screenshots/android-pending.png" width="30%" alt="Android test beacon with a new pending detection after the last successful sync">
-  <img src="Documentation~/screenshots/ios-log.png" width="30%" alt="iPhone log grouped by minute showing foreground, background, terminated and unclassified observations">
+  <img src="Documentation~/screenshots/ios-scan.png" width="23%" alt="iPhone showing seven beacons, Always location access and a successful sync">
+  <img src="Documentation~/screenshots/ios-sources.png" width="23%" alt="Seven beacons detected by both CoreLocation and Bluetooth, with one Location region entry">
+  <img src="Documentation~/screenshots/android-pending.png" width="23%" alt="Android test beacon with a new pending detection after the last successful sync">
+  <img src="Documentation~/screenshots/ios-log.png" width="23%" alt="iPhone log grouped by minute showing foreground, background, terminated and unclassified observations">
 </p>
 
 A successful sync and a **Pending** beacon can appear together. Compare the latest detection time (**Det.**) with the last sync for that beacon (**Sync**). A newer observation can already be waiting for the next upload.
@@ -216,10 +217,14 @@ A successful sync and a **Pending** beacon can appear together. Compare the late
 | Screen | What to look for |
 | --- | --- |
 | **Beacons** | Check location and Bluetooth permissions, scan mode, last sync count and result, and geofence events. Scroll to pin a beacon and compare **Pending** and **Synced**. |
+| **Dois Olhos** | On iOS, compare CoreLocation and Bluetooth sightings, shared beacons, zone changes and scan modes. On Android, the Location card reports app access and the Bluetooth card reports BLE detections. |
+| **Retry Queue** | Inspect pending native upload batches independently of the live beacon list. |
 | **Log** | Inspect sightings individually or by minute. Filter by **FG**, **BG**, **Terminated**, iBeacon or Service UUID. The app uses detection timestamps, so queued events can keep their original state after resume. |
 | **SDK settings** (`Configurações do SDK` in the Portuguese UI) | Review the native version, change scan precision or inspect the native retry queue. |
 
 **Terminated** identifies a recorded native detection after a background process start and before the first app screen appeared. The OS has to grant execution for that to happen. A question mark means the log lacks enough evidence to assign a state.
+
+**DENTRO** means the source reported an entry or confirmed region membership. **DETECTANDO** means the latest snapshot has sightings without a confirmed zone transition. Bluetooth can resume an existing zone without another entry. A CoreLocation sighting alone does not confirm that device coordinates were sent.
 
 [Build and run the test player](Documentation~/device-testing.md) for foreground, background, system termination and user dismissal checks. The guide also explains the separate iOS Always request and the evidence behind lifecycle labels.
 
@@ -260,6 +265,7 @@ See the [C# entry point](Runtime/Bearound.cs), [beacon model](Runtime/BearoundBe
 | Android dependency resolution fails | Check Git access, EDM4U installation, the three enabled Gradle templates and JitPack connectivity. |
 | iOS fails to load a framework | Check post-process logs and both XCFrameworks in the app's Embed Frameworks phase. |
 | Scan command succeeds without sightings | Query `IsScanning()`, inspect `OnError`, check OS permissions and Bluetooth radio state, then verify a known nearby beacon. |
+| iOS reports scanning but Location alone shows zero beacons | Confirm Precise Location, check the native region state and look for an entry. With Bluetooth permission denied, the Location fallback waits for an inside state or region entry before ranging. A successful sync of zero beacons can be device registration. |
 | Upload lacks coordinates | Verify OS location access, fix availability and timestamp. Beacon reception alone does not establish a usable fix. |
 | Beacon remains Pending | Compare its detection and sync times, native sync result, token, network and retry queue. |
 | App does not restart after closing | Record the termination method and permissions. Observe native launch evidence before reopening. Relaunch depends on OS scheduling. |
