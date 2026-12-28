@@ -20,8 +20,7 @@ namespace BearoundProof
         string _lastSync = "Aguardando";
         bool? _lastSuccess;
         int _lastSyncCount;
-        bool? _insideRegion, _activeScan, _bluetoothEnabled;
-        string _entered, _exited;
+        bool? _activeScan, _bluetoothEnabled;
         long _wakeStart, _wakeEnd;
         float _nextLog;
 
@@ -41,7 +40,7 @@ namespace BearoundProof
 #endif
             if (_wakeEnd > _wakeStart && _wakeStart > 0)
                 Log($"event=native_wake durationMs={_wakeEnd - _wakeStart}");
-            Application.targetFrameRate = 30;
+            ConfigureDrawing();
             Screen.orientation = ScreenOrientation.Portrait;
         }
 
@@ -57,6 +56,8 @@ namespace BearoundProof
             Bearound.OnBackgroundDetection += BackgroundDetection;
             Bearound.OnBeaconRegionChanged += RegionChanged;
             Bearound.OnActiveScanChanged += ActiveScanChanged;
+            Bearound.OnBluetoothZoneChanged += BluetoothChanged;
+            Bearound.OnBluetoothModeChanged += BluetoothModeChanged;
 
             var asset = Resources.Load<TextAsset>("bearound-proof-token");
             _config.BusinessToken = asset != null && !string.IsNullOrWhiteSpace(asset.text)
@@ -77,6 +78,8 @@ namespace BearoundProof
             Bearound.OnBackgroundDetection -= BackgroundDetection;
             Bearound.OnBeaconRegionChanged -= RegionChanged;
             Bearound.OnActiveScanChanged -= ActiveScanChanged;
+            Bearound.OnBluetoothZoneChanged -= BluetoothChanged;
+            Bearound.OnBluetoothModeChanged -= BluetoothModeChanged;
         }
 
         void ScanningChanged(bool value)
@@ -84,7 +87,13 @@ namespace BearoundProof
             Log($"event=scanning isScanning={value} onMainThread={OnMain()}");
             if (_scanning != value) Record(value ? "Scan iniciado" : "Scan parado");
             _scanning = value;
-            if (!value) _latest = Array.Empty<BearoundBeacon>();
+            if (!value)
+            {
+                _latest = Array.Empty<BearoundBeacon>();
+                _eyes.Stop();
+                _activeScan = null;
+                _bleMode = null;
+            }
         }
 
         void ScanError(BearoundError error)
@@ -98,6 +107,7 @@ namespace BearoundProof
             _beaconEvents++;
             _latest = beacons;
             CaptureDetections(beacons);
+            _eyes.Observe(beacons, IsAndroid);
             _lastScan = DateTime.Now.ToString("HH:mm:ss");
             // Count every callback, but avoid printing beacon identifiers and flooding the console.
             if (Time.unscaledTime < _nextLog && OnMain()) return;
@@ -128,10 +138,22 @@ namespace BearoundProof
 
         void RegionChanged(bool entered)
         {
-            _insideRegion = entered;
-            if (entered) _entered = DateTime.Now.ToString("HH:mm:ss");
-            else _exited = DateTime.Now.ToString("HH:mm:ss");
-            Record(entered ? "Entrada na região" : "Saída da região");
+            SetZone(IsAndroid ? _eyes.Bluetooth : _eyes.Location, entered);
+        }
+
+        void BluetoothChanged(bool entered) => SetZone(_eyes.Bluetooth, entered);
+
+        void SetZone(ScanEyes.Source source, bool entered)
+        {
+            if (source.Transition(entered, DateTime.Now))
+                Record(source.Name + (entered ? " · entrada" : " · saída"));
+        }
+
+        void BluetoothModeChanged((bool Active, long NextScanMs) mode)
+        {
+            if (_bleMode != mode.Active) Record(mode.Active ? "Bluetooth · ativo" : "Bluetooth · espera");
+            _bleMode = mode.Active;
+            _nextBleScan = mode.NextScanMs;
         }
 
         void ActiveScanChanged(bool active)
@@ -228,6 +250,7 @@ namespace BearoundProof
 
         void OnApplicationPause(bool paused)
         {
+            StopGesture();
             TrackPause(paused);
             if (paused)
             {

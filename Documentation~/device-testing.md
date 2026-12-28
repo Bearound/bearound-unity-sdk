@@ -27,12 +27,29 @@ To verify an integration, use a physical device and a known beacon.
 
 ## Explore the dashboard
 
-The Portuguese interface follows the [Android BearoundScan module](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan). The dashboard and its native diagnostics live in the test project.
+The Portuguese interface follows the [Android BearoundScan module](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1/BearoundScan) and the [iOS BeAroundScan dashboard](https://github.com/Bearound/bearound-ios-sdk/tree/v3.18.0/BeAroundScan). The dashboard and its native diagnostics live in the test project.
 
-- **Beacons** shows permissions, scan state, the last sync and **Debug Geofence**. A missing region event displays `Sem evento`. **Eventos** opens the last 60 session messages, with Unity receipt times. An empty registration sync does not demonstrate beacon delivery.
+- **Beacons** shows permissions, scan state, the last sync and **Debug Geofence**. Before a zone transition, the card shows `DETECTANDO` when the latest snapshot includes sightings or `Sem evento` otherwise. Tap **Detalhes** for scan mode and configured intervals. **Eventos** opens the comparison view with the last 60 session messages and Unity receipt times. An empty registration sync does not demonstrate beacon delivery.
 - **Pending / Synced** groups the latest snapshot using the SDK's `AlreadySynced` flag. Tap a beacon to pin it within its section. Sort by signal strength or major/minor. Scan state and pinning are local to the current session.
 - **Configurações do SDK** shows the native SDK version. The test player starts at HIGH with a 100-batch limit. Apply changes to update native configuration. **Consultar lotes pendentes** reads the native upload queue on demand. Some batches expose only a total. This queue is independent of the Unity event backlog. On iOS the location upgrade to Always is a separate action.
-- **Log** shows up to 1,200 observations, merging repeated sightings of the same beacon within a second. Select **Detalhado** or **Por Minuto**, then filter by state or source. **Limpar** clears the in-memory log. The UI does not store a full audit trail across process deaths.
+- **Log** shows up to 1,200 observations, merging repeated sightings of the same beacon within a second. Select **Detalhado** or **Por Minuto**, then filter by state or source. Live observations continue to accumulate as you scroll. Return to the top and let go to see the newest entries. **Limpar** clears the in-memory log. The UI does not store a full audit trail across process deaths.
+
+### Compare Location and Bluetooth
+
+Tap **Abrir Debug · Dois Olhos** or either geofence card. On iOS, the green **Location** card counts sightings whose native discovery sources include `coreLocation`. The orange **Bluetooth** card counts `serviceUUID` or `name`. The same beacon may appear in both. A CoreLocation sighting identifies a beacon detection source. Check the native payload separately to verify that it included device coordinates.
+
+- **Agora** counts observations in the latest snapshot. **Total** counts distinct UUID, major and minor combinations seen by that source in the current session.
+- **Ambos** is the overlap between the source totals. The percentages use all distinct beacons in either source as the denominator. **Limpar** restarts the comparison from the current snapshot.
+- **Entrou**, **Saiu** and **Entradas** reflect independent native zone events received by Unity. Their times reflect callback delivery. After process restoration the SDK can remember a Bluetooth zone without firing another entry. **DETECTANDO** shows that a source has sightings while its zone state is unconfirmed. Scan cadence describes the native mode. The OS can delay callbacks.
+- On Android, beacon sightings come from BLE. The Location panel shows permission status only. The Bluetooth panel counts non-stale sightings and shows the SDK's beacon region events. An iBeacon frame does not imply a separate location scanner.
+
+On iOS an app can report provisional Always while Settings still shows While Using. Confirm **Always** and **Precise Location** in the app's iOS Settings before running the background comparison.
+
+### Verify a silent push separately
+
+The default player has no APNs entitlement, no remote notification background mode and no automatic app delegate proxy. The **Notificações** row reports permission for user-visible notifications. It cannot establish delivery of a background push.
+
+For an app that has integrated push, confirm the signed app has `aps-environment` and the `remote-notification` background mode. Check token registration and the host's delegate forwarding or explicitly configured SDK proxy. Use a test device token for the same APNs environment. With the app in the background, send a [background update](https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app) with `aps.content-available` set to `1` and the top-level `bearound` key set to `true`. Verify receipt, the SDK's `silent_push` scan, the completion handler and the sync result independently. A BLE restoration, region event or successful sync by itself does not prove APNs delivery.
 
 ### Reading lifecycle labels
 

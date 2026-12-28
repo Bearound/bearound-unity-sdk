@@ -423,8 +423,8 @@ public final class BearoundUnityBridge: NSObject, BeAroundSDKDelegate {
     sdk.delegate = BearoundUnityBridge.shared
     logLaunchStep("sdk_delegate_set")
 
-    // Also installs the SDK's push handling this early, so a push that cold-launches the
-    // app is not missed.
+    // Automatic push handling also requires the host to opt into the SDK's
+    // app delegate proxy. The default Unity export disables that proxy.
     sdk.registerBackgroundTasks()
     logLaunchStep("sdk_background_tasks_armed")
 
@@ -495,6 +495,21 @@ public final class BearoundUnityBridge: NSObject, BeAroundSDKDelegate {
 
   public func didExitBeaconRegion() {
     emit("beaconRegion", ["type": "exit"])
+  }
+
+  public func didEnterBluetoothZone() {
+    emit("bluetoothZone", ["type": "enter"])
+  }
+
+  public func didExitBluetoothZone() {
+    emit("bluetoothZone", ["type": "exit"])
+  }
+
+  public func didChangeBluetoothScanMode(_ mode: BluetoothScanMode, nextIdleScanAt: Date?) {
+    emit("bluetoothMode", [
+      "isActive": mode == .active,
+      "nextScanMs": nextIdleScanAt.map { Int64($0.timeIntervalSince1970 * 1000) } ?? 0,
+    ])
   }
 
   public func didChangeActiveScanState(isActive: Bool) {

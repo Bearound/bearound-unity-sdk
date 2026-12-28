@@ -197,6 +197,17 @@ namespace BearoundSDK.Internal
                         case "exit": Bearound.RaiseBeaconRegion(false); break;
                     }
                     break;
+                case "bluetoothZone":
+                    switch (MiniJson.GetString(ParseObject(m.Json), "type"))
+                    {
+                        case "enter": Bearound.RaiseBluetoothZone(true); break;
+                        case "exit": Bearound.RaiseBluetoothZone(false); break;
+                    }
+                    break;
+                case "bluetoothMode":
+                    var mode = ParseObject(m.Json);
+                    Bearound.RaiseBluetoothMode(MiniJson.GetBool(mode, "isActive"), MiniJson.GetLong(mode, "nextScanMs"));
+                    break;
                 case "beacons":
                     var payload = ParseObject(m.Json);
                     var list = new List<BearoundBeacon>();

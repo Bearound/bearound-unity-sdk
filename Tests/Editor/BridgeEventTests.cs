@@ -68,6 +68,32 @@ namespace BearoundSDK.Tests
         }
 
         [Test]
+        public void BluetoothZoneEventsPreserveTransitionsAndIgnoreUnknownTypes()
+        {
+            var observed = new List<bool>();
+            Bearound.OnBluetoothZoneChanged += observed.Add;
+            Dispatch("bluetoothZone", "{\"type\":\"enter\"}");
+            Dispatch("bluetoothZone", "{\"type\":\"unknown\"}");
+            Dispatch("bluetoothZone", "{}");
+            Dispatch("bluetoothZone", "{\"type\":\"exit\"}");
+            CollectionAssert.AreEqual(new[] { true, false }, observed);
+        }
+
+        [Test]
+        public void BluetoothModeEventsPreserveIdleDeadlineAndClearAbsentDeadline()
+        {
+            var observed = new List<(bool Active, long NextScanMs)>();
+            Bearound.OnBluetoothModeChanged += observed.Add;
+            Dispatch("bluetoothMode", "{\"isActive\":false,\"nextScanMs\":1798468120684}");
+            Dispatch("bluetoothMode", "{\"isActive\":true,\"nextScanMs\":0}");
+            Dispatch("bluetoothMode", "{\"isActive\":false}");
+            CollectionAssert.AreEqual(new[]
+            {
+                (false, 1798468120684L), (true, 0L), (false, 0L)
+            }, observed);
+        }
+
+        [Test]
         public void SessionResetRemovesEveryLifecycleSubscription()
         {
             int calls = 0;
@@ -76,6 +102,8 @@ namespace BearoundSDK.Tests
             Bearound.OnBackgroundDetection += _ => ++calls;
             Bearound.OnActiveScanChanged += _ => ++calls;
             Bearound.OnBeaconRegionChanged += _ => ++calls;
+            Bearound.OnBluetoothZoneChanged += _ => ++calls;
+            Bearound.OnBluetoothModeChanged += _ => ++calls;
 
             Bearound.ClearEvents();
             Dispatch("syncLifecycle", "{\"type\":\"started\",\"beaconCount\":1}");
@@ -83,6 +111,8 @@ namespace BearoundSDK.Tests
             Dispatch("backgroundDetection", "{\"beaconCount\":1}");
             Dispatch("activeScan", "{\"isActive\":true}");
             Dispatch("beaconRegion", "{\"type\":\"enter\"}");
+            Dispatch("bluetoothZone", "{\"type\":\"enter\"}");
+            Dispatch("bluetoothMode", "{\"isActive\":true,\"nextScanMs\":0}");
 
             Assert.AreEqual(0, calls);
         }

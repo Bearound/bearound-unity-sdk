@@ -193,6 +193,8 @@ coarse go in the same request. A request whose results never come back completes
 | `backgroundDetection` | `{ "beaconCount": number }` |
 | `beaconRegion` | `{ "type": "enter" or "exit" }` |
 | `activeScan` | `{ "isActive": bool }` |
+| `bluetoothZone` | iOS Bluetooth-only zone change, `{ "type": "enter" or "exit" }` |
+| `bluetoothMode` | iOS Bluetooth-only scan mode, `{ "isActive": bool, "nextScanMs": number }`. Next idle scan time is Unix milliseconds, or `0` when absent. |
 | `bluetoothState` | platform specific |
 
 `Beacon`, always present: `uuid`, `major`, `minor`, `rssi`, `proximity`, `accuracy`, `timestamp`

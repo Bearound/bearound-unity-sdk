@@ -615,6 +615,89 @@
           },
           {
             "kind": "Function",
+            "name": "didEnterBluetoothZone",
+            "printedName": "didEnterBluetoothZone()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC21didEnterBluetoothZoneyyF",
+            "mangledName": "$s19BearoundUnityBridgeAAC21didEnterBluetoothZoneyyF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didExitBluetoothZone",
+            "printedName": "didExitBluetoothZone()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC20didExitBluetoothZoneyyF",
+            "mangledName": "$s19BearoundUnityBridgeAAC20didExitBluetoothZoneyyF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "didChangeBluetoothScanMode",
+            "printedName": "didChangeBluetoothScanMode(_:nextIdleScanAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "BluetoothScanMode",
+                "printedName": "BearoundSDK.BluetoothScanMode",
+                "usr": "s:11BearoundSDK17BluetoothScanModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Date?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:19BearoundUnityBridgeAAC26didChangeBluetoothScanMode_08nextIdleG2Aty0A3SDK0fgH0O_10Foundation4DateVSgtF",
+            "mangledName": "$s19BearoundUnityBridgeAAC26didChangeBluetoothScanMode_08nextIdleG2Aty0A3SDK0fgH0O_10Foundation4DateVSgtF",
+            "moduleName": "BearoundUnityBridge",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "didChangeActiveScanState",
             "printedName": "didChangeActiveScanState(isActive:)",
             "children": [
@@ -736,112 +819,112 @@
   },
   "ConstValues": [
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
       "offset": 626,
       "length": 7,
       "value": "\"unity\""
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 665,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
       "offset": 696,
       "length": 7,
       "value": "\"0.1.0\""
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 745,
       "length": 2,
       "value": "50"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
       "offset": 790,
       "length": 35,
       "value": "\"io.bearound.unity.configSignature\""
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
       "offset": 952,
       "length": 26,
       "value": "\"io.bearound.unity.invoke\""
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "StringLiteral",
       "offset": 1031,
       "length": 28,
       "value": "\"io.bearound.unity.delivery\""
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "Array",
       "offset": 1327,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "Array",
       "offset": 5043,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "Array",
       "offset": 5100,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "BooleanLiteral",
       "offset": 5216,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 5347,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "BooleanLiteral",
       "offset": 16745,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 19373,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 19379,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "native~\/ios\/Sources\/BearoundUnityBridge.swift",
+      "filePath": "\/tmp\/bearound-bridge-toTYLiaw\/native~\/ios\/Sources\/BearoundUnityBridge.swift",
       "kind": "IntegerLiteral",
       "offset": 19526,
       "length": 9,
