@@ -4,6 +4,19 @@
 
 The scene uses the SDK under test. For a live sync, place a test business token in `TestProject~/Assets/Resources/bearound-proof-token.txt` before building. The path is ignored by Git. Keep test builds private because the asset is bundled with the app.
 
+## Verify the Unity package
+
+From the repository root, run the checks with Python 3 and an activated Unity Editor. Set `UNITY` to the editor executable if you use a nonstandard installation. The checks compile the README example in a temporary project and exercise the source cards, detection log and scrolling with synthetic sightings. No device or business token is needed.
+
+```sh
+python3 TestProject~/Checks/verify.py
+python3 TestProject~/Checks/verify.py --git
+```
+
+The first command tests the checkout. The second installs the [README Git revision](../README.md#installation) using Unity Package Manager. It checks the resolved commit in the lockfile, verifies that the SDK brings in External Dependency Manager and detects missing asset metadata. Use this check after changing the installation URL.
+
+For the managed queue stress test on macOS, run `./TestProject~/Checks/measure-queue.sh`. Set `UNITY_MONO` to the editor's `MonoBleedingEdge` directory if needed. The standalone probe uses minimal Unity stubs, injects 10,000 events without draining and checks that the newest 256 survive and the response arrives within five drain calls. Its retained heap estimate varies between runs.
+
 ## Build the sample
 
 From the repository root on macOS, choose one target. Set `UNITY` to your editor executable if it differs from the one in [build.sh](../TestProject~/build.sh).
