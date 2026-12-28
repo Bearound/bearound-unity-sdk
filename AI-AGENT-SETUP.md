@@ -11,9 +11,11 @@ devices. Preserve unrelated project configuration and existing integrations.
 1. Confirm Unity 6000.3 LTS or later, platform build modules, Android architecture
    and minimum SDK, or the iOS deployment target and signing configuration.
    Unity 6000.3 requires Android API 25+, and the iOS bridge requires iOS 15+.
-   Install the tested revision through UPM using
-   https://github.com/Bearound/bearound-unity-sdk.git#e51da5dfe1dc0f301e98b9a02bd827e3ac2a0d33
-   or an approved newer revision. Check package-lock resolution. The package declares
+   Install io.bearound.sdk 0.1.0 using one Unity Package Manager source.
+   For OpenUPM, scope io.bearound.sdk to https://package.openupm.com.
+   For Git, use https://github.com/Bearound/bearound-unity-sdk.git#v0.1.0
+   Keep an existing approved newer version. Verify Packages/packages-lock.json.
+   The package declares
    com.unity.external-dependency-manager 2.2.0 from Unity's package registry.
    Verify the installed package rather than installing another EDM4U copy.
 

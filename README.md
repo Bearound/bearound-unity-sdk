@@ -37,7 +37,7 @@ Unity exposes the tracking SDK. The [Android telemetry companion](https://github
 
 ## Getting a business token
 
-The business token associates uploads with your BeAround business. Obtain a test token from your BeAround contact or [contact@bearound.com](mailto:contact@bearound.com). Use a dedicated test configuration and keep the token out of version control and shared logs.
+The business token associates uploads with your BeAround business. Obtain a test token from your BeAround contact or [admin@bearound.io](mailto:admin@bearound.io). Use a dedicated test configuration and keep the token out of version control and shared logs.
 
 `Bearound.Configure` rejects an empty token with `ArgumentException`. A nonempty token is passed to the native SDK. Successful configuration and beacon reception do not prove that the backend accepted the token.
 
@@ -45,20 +45,40 @@ The business token associates uploads with your BeAround business. Obtain a test
 
 ## Installation
 
-Install `io.bearound.sdk` through [Unity Package Manager](https://docs.unity3d.com/6000.3/Documentation/Manual/upm-git.html). The Git URL pins the SDK to a tested commit. No npm or CocoaPods setup is required for the Unity package.
+Choose one source for `io.bearound.sdk` version `0.1.0`. Unity Package Manager installs the SDK and its dependencies. No separate npm or CocoaPods installation is required.
 
-In **Window → Package Manager**, choose **Add package from git URL** and paste this URL.
+### Option 1. OpenUPM
+
+1. Open **Edit → Project Settings → Package Manager → Scoped Registries** and add the registry below. If you already use OpenUPM, add the scope to the existing entry.
+2. Click **Apply**, then open **Window → Package Manager**.
+3. Choose **Install package by name** from the **+** menu. Enter `io.bearound.sdk` and version `0.1.0`, then click **Install**.
+
+| Registry setting | Value |
+| --- | --- |
+| Name | OpenUPM |
+| URL | `https://package.openupm.com` |
+| Scope | `io.bearound.sdk` |
+
+Check the [OpenUPM version list](https://openupm.com/packages/io.bearound.sdk/). If the version is still being indexed, use the Git tag below.
+
+### Option 2. Git URL
+
+With Git installed, open **Window → Package Manager** and select **Install package from git URL** from the **+** menu. Paste the tagged URL and click **Install**.
 
 ```text
-https://github.com/Bearound/bearound-unity-sdk.git#e51da5dfe1dc0f301e98b9a02bd827e3ac2a0d33
+https://github.com/Bearound/bearound-unity-sdk.git#v0.1.0
 ```
+
+### Verify the installation
+
+Confirm **BeAround SDK 0.1.0** appears under **In Project**. Commit `Packages/manifest.json` and `Packages/packages-lock.json` so other developers and CI use the same dependencies. If you switch sources, replace the existing `io.bearound.sdk` dependency.
 
 | Target | Native SDK | Project setup |
 | --- | --- | --- |
 | Android ARM64 | [3.18.1](https://github.com/Bearound/bearound-android-sdk/tree/v3.18.1) | In **Player Settings → Publishing Settings**, enable the custom main Gradle template, settings Gradle template and Gradle properties template. The package declares External Dependency Manager 2.2.0 from Unity’s package registry. Confirm it resolves and run Android dependency resolution for the SDK from JitPack. |
 | iOS 15+ | [3.18.0](https://github.com/Bearound/bearound-ios-sdk/tree/v3.18.0) | Export to Xcode. The package adds `BearoundSDK.xcframework` and `BearoundUnityBridge.xcframework`, background modes and missing usage descriptions. Review the descriptions for your app, sign and run on a device. |
 
-The URL pins the tested package revision `d5082a5`. The package version is recorded in [package.json](package.json). Android 3.18.1 and iOS 3.18.0 are the independent native dependencies at that revision. Retain Unity’s package lock for reproducible builds.
+The [Unity package version](package.json) and the native SDK versions are independent.
 
 ### Generated iOS configuration
 
@@ -283,4 +303,4 @@ Distributed under the [MIT License](LICENSE.md).
 
 ## Support
 
-Report reproducible issues in the [Unity SDK repository](https://github.com/Bearound/bearound-unity-sdk/issues). Include Unity and native SDK versions, device and OS, permission state, steps and sanitized diagnostics. For account access or business tokens, contact your BeAround representative or [contact@bearound.com](mailto:contact@bearound.com).
+Report reproducible issues in the [Unity SDK repository](https://github.com/Bearound/bearound-unity-sdk/issues). Include Unity and native SDK versions, device and OS, permission state, steps and sanitized diagnostics. For account access or business tokens, contact your BeAround representative or [admin@bearound.io](mailto:admin@bearound.io).

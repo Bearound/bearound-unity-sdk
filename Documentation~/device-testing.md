@@ -2,7 +2,7 @@
 
 [Unity SDK](../README.md) · [Bridge protocol](protocol.md)
 
-The scene uses the SDK under test. For a live sync, place a test business token in `TestProject~/Assets/Resources/bearound-proof-token.txt` before building. The path is ignored by Git. Keep test builds private because the asset is bundled with the app.
+Clone the [SDK repository](https://github.com/Bearound/bearound-unity-sdk) to run the sample and checks. The registry package omits the test project and native build sources. For a live sync, place a test business token in `TestProject~/Assets/Resources/bearound-proof-token.txt` before building. The path is ignored by Git. Keep test builds private because the asset is bundled with the app.
 
 ## Verify the Unity package
 
@@ -11,15 +11,16 @@ From the repository root, run the checks with Python 3 and an activated Unity Ed
 ```sh
 python3 TestProject~/Checks/verify.py
 python3 TestProject~/Checks/verify.py --git
+python3 TestProject~/Checks/verify.py --openupm
 ```
 
-The first command tests the checkout. The second installs the [README Git revision](../README.md#installation) using Unity Package Manager. It checks the resolved commit in the lockfile, verifies that the SDK brings in External Dependency Manager and detects missing asset metadata. Use this check after changing the installation URL.
+The first command tests the checkout. The second checks the [README Git tag](../README.md#installation) against the resolved commit. The third installs the version from OpenUPM after it is indexed. To check a release archive before publication, use `--tarball /path/to/io.bearound.sdk-0.1.0.tgz`. Each check verifies that the package brings in External Dependency Manager and detects missing asset metadata.
 
 For the managed queue stress test on macOS, run `./TestProject~/Checks/measure-queue.sh`. Set `UNITY_MONO` to the editor's `MonoBleedingEdge` directory if needed. The standalone probe uses minimal Unity stubs, injects 10,000 events without draining and checks that the newest 256 survive and the response arrives within five drain calls. Its retained heap estimate varies between runs.
 
 ## Build the sample
 
-From the repository root on macOS, choose one target. Set `UNITY` to your editor executable if it differs from the one in [build.sh](../TestProject~/build.sh).
+From the repository root on macOS, choose one target. Set `UNITY` to your editor executable if it differs from the one in [build.sh](https://github.com/Bearound/bearound-unity-sdk/blob/main/TestProject~/build.sh).
 
 ```sh
 ./TestProject~/build.sh android

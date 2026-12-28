@@ -1,0 +1,59 @@
+name: Release Unity SDK
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the version and package contents
+        run: node .github/scripts/pack.mjs "$GITHUB_REF_NAME" "$RUNNER_TEMP"
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          asset="io.bearound.sdk-${tag#v}.tgz"
+          if gh release view "$tag" --json assets > "$RUNNER_TEMP/release.json"; then
+            if ! jq -e --arg name "$asset" 'any(.assets[]; .name == $name)' "$RUNNER_TEMP/release.json" >/dev/null; then
+              gh release upload "$tag" "$RUNNER_TEMP/$asset"
+            fi
+          else
+            gh release create "$tag" "$RUNNER_TEMP/$asset" --verify-tag \
+              --title "BeAround Unity SDK $tag" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+
+  openupm:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Request publication and confirm registry availability
+        uses: openupm/openupm-action@89b79dc8dd6cb319efff06727f8fa0051ce7e517 # v1.0.1
+        with:
+          package: io.bearound.sdk
+          tag: ${{ github.ref_name }}
+          timeout-minutes: 30
+          poll-interval-seconds: 30
